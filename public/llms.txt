@@ -123,11 +123,13 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 - **Tech Stack**: React, JavaScript, Supabase, Google Drive API, Vercel
 - **Demo**: https://notescsbs.vercel.app/
 
-### 9. Gestural Air Guitar (Music Synthesizer)
-- **Description**: Hardware glove converting hand movements in the air into acoustic guitar chords in real-time.
-- **Key Features**: MPU6050 spatial metrics via I2C to ESP32, serial communication at 115200 baud, and Python-based **Karplus-Strong string synthesis** with sub-10ms latency.
-- **Tech Stack**: Python, Arduino IDE, MPU6050, NumPy
-- **GitHub**: https://github.com/Tusharjain-19/Air-Guitar
+### 9. Deploy MCP (Autonomous Vercel Deployment Runtime)
+- **Description**: Open-source Model Context Protocol (MCP) server enabling AI editors (Cursor, Claude Desktop, Antigravity, VS Code) to test, build, and deploy full-stack applications to Vercel in seconds with zero server overhead.
+- **Key Features**: 20 autonomous MCP tools (smart_deploy, diagnose_build_failure, sync_env), AST framework detection (Next.js, Vite, Astro, Remix), sub-2-second local pre-flight build check, self-healing build error diagnostics, and zero-trust AST secret isolation (zero secret leaks to LLM context).
+- **Tech Stack**: TypeScript, Node.js, Model Context Protocol (MCP), Vercel REST API, JSON-RPC, AST Static Analysis, npm package
+- **Demo**: https://deploymcp.vercel.app/
+- **GitHub**: https://github.com/Tusharjain-19/deploy-mcp
+- **npm**: https://www.npmjs.com/package/deploymcp
 
 ### 10. Split-Payment System (FinTech Concept)
 - **Description**: Double-method checkout bill splitting (like Card + UPI) simulating atomic transaction handling.

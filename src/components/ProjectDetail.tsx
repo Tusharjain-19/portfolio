@@ -307,6 +307,73 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
               </div>
             )}
 
+            {project.id === 'deploy-mcp' && (
+              <div className="my-8 p-6 bg-(--bg-secondary) border border-(--border-color) rounded-2xl relative overflow-hidden shadow-inner">
+                <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+                  <h3 className="text-xs font-mono text-(--accent) uppercase tracking-wider flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Autonomous MCP Pipeline & Zero-Trust Architecture
+                  </h3>
+                  <div className="flex items-center gap-2 text-[10px] font-mono">
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-bold uppercase">
+                      v2.0.0 npm
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-bold uppercase">
+                      MIT Open Source
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                  <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">20</span>
+                    <span className="text-[10px] font-mono text-(--text-muted) uppercase tracking-wider mt-0.5">MCP Tools Suite</span>
+                  </div>
+                  <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">&lt;2s</span>
+                    <span className="text-[10px] font-mono text-(--text-muted) uppercase tracking-wider mt-0.5">Pre-Flight Check</span>
+                  </div>
+                  <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">0</span>
+                    <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-wider mt-0.5">Secret Leaks</span>
+                  </div>
+                  <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">300+</span>
+                    <span className="text-[10px] font-mono text-(--text-muted) uppercase tracking-wider mt-0.5">Edge Nodes</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-xs font-mono text-(--text-secondary) bg-(--bg-primary) border border-(--border-color) p-4 rounded-xl mb-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-(--border-color)">
+                    <span className="text-(--text-muted)">Protocol Transport:</span>
+                    <span className="text-(--text-primary) font-semibold">Stdio RPC (Model Context Protocol JSON-RPC 2.0)</span>
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 border-b border-(--border-color)">
+                    <span className="text-(--text-muted)">Supported Editors:</span>
+                    <span className="text-(--text-primary) font-semibold">Cursor, Claude Desktop, Antigravity, VS Code</span>
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 border-b border-(--border-color)">
+                    <span className="text-(--text-muted)">Framework Support:</span>
+                    <span className="text-(--text-primary) font-semibold">Next.js 13/14/15, Vite (React/Vue/Svelte), Astro, Remix</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-(--text-muted)">Security Engine:</span>
+                    <span className="text-(--text-primary) font-semibold">AST Secret Masking + Encrypted Local TLS Gateway</span>
+                  </div>
+                </div>
+
+                <div className="p-3 bg-(--bg-primary) border border-(--border-color) rounded-xl">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-(--text-muted) mb-1.5">
+                    <span>Quickstart CLI Command:</span>
+                    <span className="text-[10px] text-emerald-500 font-bold">Zero Global Install Required</span>
+                  </div>
+                  <code className="text-xs font-mono text-(--accent) block bg-black/40 p-2.5 rounded-lg border border-(--border-color) select-all">
+                    npx -y deploymcp setup
+                  </code>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-wrap gap-2">
                 {project.techStack.map(t => (
                     <span key={t} className="px-2 py-1 bg-(--bg-tertiary) text-(--text-muted) text-xs rounded border border-(--border-color) font-mono">
@@ -457,6 +524,73 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                         alt="Billing Pro POS Dashboard Screen" 
                         className="w-full h-auto object-contain rounded-lg border border-(--border-color)"
                     />
+                  </div>
+                </div>
+             ) : project.id === 'deploy-mcp' ? (
+                <div className="w-full space-y-8">
+                  {/* Screen 1: Bespoke Browser Window for Live Website Hero */}
+                  <div className="w-full bg-(--bg-secondary) border border-(--border-color) rounded-2xl overflow-hidden shadow-2xl">
+                    {/* Browser Chrome Header */}
+                    <div className="flex items-center justify-between px-4 py-3 bg-(--bg-tertiary) border-b border-(--border-color)">
+                      <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                        <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                        <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                      </div>
+                      <div className="flex-1 max-w-md mx-4 px-3 py-1 bg-(--bg-primary) border border-(--border-color) rounded-full text-center text-xs font-mono text-(--text-muted) truncate flex items-center justify-center gap-1.5">
+                        <span className="text-emerald-500">🔒</span>
+                        <span>https://deploymcp.vercel.app</span>
+                      </div>
+                      <a 
+                        href="https://deploymcp.vercel.app" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="text-xs font-mono text-(--accent) hover:underline flex items-center gap-1"
+                      >
+                        Visit <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                    
+                    {/* Hero Image */}
+                    <div className="p-2 sm:p-3 bg-black">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img 
+                        src="/deploy_mcp.png" 
+                        alt="Deploy MCP Official Web Portal" 
+                        className="w-full h-auto object-cover rounded-lg shadow-inner border border-white/5"
+                      />
+                    </div>
+                    <div className="p-4 bg-(--bg-secondary) border-t border-(--border-color) flex flex-wrap justify-between items-center gap-2 text-xs font-mono text-(--text-muted)">
+                      <span>1. Deploy MCP Official Web Portal & 1-Minute IDE Quickstart</span>
+                      <span className="text-amber-500 font-semibold">100% Free & Open Source (MIT)</span>
+                    </div>
+                  </div>
+
+                  {/* Screen 2: Autonomous Pipeline Runway & Terminal Interface */}
+                  <div className="w-full bg-(--bg-secondary) border border-(--border-color) rounded-2xl overflow-hidden shadow-2xl">
+                    <div className="flex items-center justify-between px-4 py-3 bg-(--bg-tertiary) border-b border-(--border-color)">
+                      <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                        <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                        <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                      </div>
+                      <span className="text-xs font-mono text-(--text-muted)">Autonomous Pipeline Runway & Diagnostics</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-bold uppercase">
+                        Zero Token Leaks
+                      </span>
+                    </div>
+                    <div className="p-2 sm:p-3 bg-black">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img 
+                        src="/deploy_mcp_dashboard.png" 
+                        alt="Autonomous Pipeline Runway & Terminal" 
+                        className="w-full h-auto object-cover rounded-lg shadow-inner border border-white/5"
+                      />
+                    </div>
+                    <div className="p-4 bg-(--bg-secondary) border-t border-(--border-color) flex flex-wrap justify-between items-center gap-2 text-xs font-mono text-(--text-muted)">
+                      <span>2. 20 Governed MCP Tools Suite & Cloud Build Diagnostic Heuristics</span>
+                      <span className="text-emerald-500 font-semibold">&lt; 2s Test Build Speed</span>
+                    </div>
                   </div>
                 </div>
              ) : project.imageUrl ? (

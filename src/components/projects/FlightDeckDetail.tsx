@@ -138,22 +138,23 @@ export default function FlightDeckDetail() {
           
           <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-10">
             <a 
-              href="https://flightdeck-track.vercel.app/" 
+              href="https://github.com/Tusharjain-19/FlightDeck" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="px-6 py-3 bg-(--text-primary) text-(--bg-primary) font-semibold rounded-lg hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 group text-sm shadow-md"
-            >
-              <span>Live Demo</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a 
-              href="https://github.com/Tusharjain-19/flight-deck" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="px-6 py-3 bg-(--bg-secondary) border border-(--border-color) text-(--text-primary) hover:bg-(--border-color) font-semibold rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 text-sm"
+              className="px-6 py-3 bg-(--text-primary) text-(--bg-primary) font-semibold rounded-lg hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 text-sm shadow-md group"
             >
               <Github className="w-4 h-4" />
               <span>GitHub</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+            <a 
+              href="https://www.linkedin.com/posts/tushar-jain-781149322_flightdeck-buildinpublic-webdevelopment-activity-7464891820997718018-DEPB?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFGI8REBvtlyRzZqGv1yWOpicAgg8Rv2pZA" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-6 py-3 bg-(--bg-secondary) border border-(--border-color) text-(--text-primary) hover:bg-(--border-color) font-semibold rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 text-sm group"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
         </div>

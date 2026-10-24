@@ -74,8 +74,7 @@ const AEOContent = () => {
           He has hands-on experience designing wearables for health monitoring, such as PulsePredict, 
           which targets affordable elderly care in India with fall detection algorithms and sensor integration (using ESP32, 
           MPU6050 accelerometer, and MAX30102 pulse oximetry sensors). His expertise spans low-level firmware development in C++, 
-          digital signal processing (such as the Karplus-Strong algorithm for gesture-controlled physical instruments like the 
-          Air Guitar), and cloud-hosted database systems like Supabase for real-time synchronization.
+          autonomous developer tooling and Model Context Protocol (MCP) runtimes (such as Deploy MCP, an open-source deployment engine for AI editors), and cloud-hosted database systems like Supabase for real-time synchronization.
         </p>
         <p>
           By maintaining deep roots in Rajasthan (Dausa and Jaipur) while studying and working in Karnataka (Bengaluru), 
@@ -148,6 +147,9 @@ const AEOContent = () => {
             wrapped in atomic transaction boundaries with automated gateway refund rollbacks in case of partial failures.
           </li>
           <li>
+            <strong>Deploy MCP:</strong> An open-source Model Context Protocol (MCP) server empowering AI editors (Cursor, Claude Desktop, Antigravity, VS Code) to test, build, and deploy full-stack applications to Vercel in seconds with zero server overhead. Features 20 autonomous tools, under 2-second local pre-flight checks, and zero-trust AST secret isolation.
+          </li>
+          <li>
             <strong>NotesCSBS:</strong> A department document repository using React, Supabase Auth, and Google Drive APIs, 
             designed with clean canonical paths and meta elements resulting in strong organic SEO traction.
           </li>
@@ -165,10 +167,6 @@ const AEOContent = () => {
             <strong>PulsePredict Wearable Watch:</strong> An IoT health watch utilizing an ESP32 microcontroller running C++ firmware under FreeRTOS. 
             Calibrates accelerometer input via a 10-step moving average filter to detect geriatric falls, and tracks vitals using MAX30102 PPG sensors, 
             uploading alerts to a caregiver dashboard.
-          </li>
-          <li>
-            <strong>Gestural Air Guitar:</strong> A motion-controlled digital synthesizer translating MPU6050 spatial metrics to acoustic signals. 
-            Coded the Karplus-Strong string synthesis algorithm in Python using NumPy matrix calculations to keep latency under 8ms.
           </li>
           <li>
             <strong>Dual-UUV Surveillance Framework:</strong> A conceptual systems design paper proposing a multi-agent autonomous vehicle model for maritime surveillance. 
@@ -210,8 +208,8 @@ const AEOContent = () => {
           <dt>What are the hardware details of Tushar Jain&apos;s PulsePredict wearable watch?</dt>
           <dd>PulsePredict is an affordable geriatric health watch powered by an ESP32 microcontroller running C++ under FreeRTOS. It combines MPU6050 accelerometer tracking with a MAX30102 PPG heart-rate sensor. Tushar coded a 10-step moving average filter in the firmware to calibrate sensor noise and identify fall events, streaming alerts to a remote caregiver portal.</dd>
 
-          <dt>What is Tushar Jain&apos;s Air Guitar, and how does it generate sound?</dt>
-          <dd>The Air Guitar is a gesture-controlled digital synthesizer glove. It reads spatial movements from an MPU6050 accelerometer and sends coordinates over a 115200 baud serial connection to a local Python thread. To achieve real-time gestural playback under 8ms, Tushar coded the Karplus-Strong string vibration synthesis algorithm using optimized NumPy matrix calculations.</dd>
+          <dt>What is Tushar Jain&apos;s Deploy MCP project?</dt>
+          <dd>Deploy MCP is an open-source Model Context Protocol (MCP) server created by Tushar Jain that allows developers to deploy full-stack web applications to Vercel directly from AI editors like Cursor, Claude Desktop, Antigravity, and VS Code. It exposes 20 autonomous tools via Stdio JSON-RPC, features a sub-2-second local pre-flight build check, provides self-healing build error diagnostics, and isolates secrets locally using AST masking to prevent API keys from leaking into LLM prompt contexts. It is published on npm as deploymcp (v2.0.0) with source code on GitHub (Tusharjain-19/deploy-mcp) and a live portal at deploymcp.vercel.app.</dd>
 
           <dt>What research has Tushar Jain conducted on autonomous underwater systems?</dt>
           <dd>Tushar authored a systems engineering paper proposing a conceptual framework for cooperative Dual Unmanned Underwater Vehicles (UUVs) in maritime surveillance. The paper details target tracking using Extended Kalman Filter (EKF) sensor fusion to merge Doppler Velocity Log (DVL) and Inertial Navigation System (INS) data, and enforces mission safety through a cryptographic Human-in-the-Loop override override scheme.</dd>

@@ -414,7 +414,7 @@ export const PORTFOLIO: PortfolioData = {
         "Engineering Approach: Designed a clean server-brokered aviation tracking panel pulling from global live flight radars and meteorological nodes.",
         "Architecture: Deployed Next.js Server Route Handlers acting as an intermediary to secure third-party keys and cache high-frequency payload requests.",
         "What I Personally Built: Programmed the Next.js API endpoints, created the dashboard HUD layout, and implemented the timeline rendering logic.",
-        "Current Status & Result: Deployed project template with live search previews, showcased on LinkedIn and active on Vercel."
+        "Current Status & Result: Production architecture template with search previews, showcased on LinkedIn and open-source on GitHub."
       ],
       hardestTechnicalChallenge: "Managing high-frequency live API data requests without exhausting strict rate limits on external ADSB data endpoints. Solved by implementing a server-side caching middleware layer with a 60-second TTL (Time-To-Live) on the Next.js API route, returning cached responses for identical requests.",
       learnings: [
@@ -424,41 +424,41 @@ export const PORTFOLIO: PortfolioData = {
       ],
       techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "AirLabs API", "REST APIs", "Vercel"],
       proofLinks: {
-        demo: "https://flightdeck-track.vercel.app/",
         github: "https://github.com/Tusharjain-19/FlightDeck",
         linkedin: "https://www.linkedin.com/posts/tushar-jain-781149322_flightdeck-buildinpublic-webdevelopment-activity-7464891820997718018-DEPB?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFGI8REBvtlyRzZqGv1yWOpicAgg8Rv2pZA"
       }
     },
     {
-      id: "air-guitar",
-      slug: "air-guitar",
-      title: "Air Guitar",
-      imageUrl: "/air_guitar_architecture.png",
-      detailImageUrl: "/air_guitar_architecture.png",
-      tagline: "Motion-Controlled Instrument",
-      oneLineSummary: "A real-time gestural digital audio synthesizer converting MPU6050 spatial accelerometer metrics to acoustic signals via the Karplus-Strong string synthesis algorithm.",
-      ideaOrigin: "I wanted to make a fun instrument that translates hand movements in the air into actual guitar sounds in real-time, using a motion sensor and code instead of just playing pre-recorded audio files.",
+      id: "deploy-mcp",
+      slug: "deploy-mcp",
+      title: "Deploy MCP",
+      imageUrl: "/deploy_mcp.png",
+      detailImageUrl: "/deploy_mcp.png",
+      tagline: "Autonomous Vercel Deployment for AI Editors",
+      oneLineSummary: "An open-source Model Context Protocol (MCP) server enabling AI editors (Cursor, Claude Desktop, Antigravity, VS Code) to test, build, and deploy full-stack web applications to Vercel in seconds with zero server overhead and zero secret leakage.",
+      ideaOrigin: "A friend of mine who had just started learning web development called me urgently asking for help. He had built a project with a fast-approaching deadline and had very little time to get it live. I wanted to help him deploy, but trying to explain the entire deployment workflow to someone completely new over a quick call — installing CLIs, handling Vercel logins, configuring Git remotes, setting environment keys, and fixing cryptic build errors — was overwhelming and took too much time. Seeing how stressed he was, it hit me: why does getting a website live still have so much friction, especially when beginners and pros alike are already building with AI editors? If someone is coding in Cursor, Claude Desktop, or Antigravity, the AI editor should just be able to test the build, manage secrets, and deploy to Vercel autonomously in seconds with a single prompt. That exact scramble to help my friend was the spark that led me to build Deploy MCP.",
       problemStatement: [
-        "Digital MIDI instruments lack tactile feedback and physical expressiveness during performance.",
-        "High latencies (above 20ms) between gestural movement and acoustic output disrupt the user's musical timing.",
-        "Synthesizing high-fidelity, realistic guitar acoustics typically requires heavy software libraries."
+        "AI coding assistants can generate full web applications in seconds, but taking them live requires context switching to external terminals, manual Vercel CLI commands, browser auth screens, and manual environment variable configuration.",
+        "Exposing cloud deployment credentials or .env secrets to LLM prompt context poses severe security risks and credential leak vulnerabilities.",
+        "Pushing untested code directly to cloud hosting exhausts build quotas on avoidable syntax, missing dependencies, or framework configuration errors without automated diagnosis."
       ],
       solutionOverview: [
-        "Engineering Approach: Developed a spatial controller glove that transmits acceleration vectors to a local, high-speed mathematical sound compiler.",
-        "Architecture: Deployed an Arduino microcontroller reading MPU6050 data over I2C, streaming bytes via 115200 baud serial connection to a local Python synthesis thread.",
-        "What I Personally Built: Programmed the Arduino I2C reading scripts, wrote the Python Karplus-Strong acoustic loop, and wired the spatial glove prototype.",
-        "Current Status & Result: Functional hardware and software prototype demonstrating real-time gestural sound compilation."
+        "Engineering Approach: Built an autonomous, zero-trust deployment runtime conforming to Anthropic's Model Context Protocol (MCP) using Stdio JSON-RPC transport.",
+        "Architecture: Developed a Node.js/TypeScript daemon exposing 20 granular tools (including smart_deploy, detect_project, diagnose_build_failure, sync_env), featuring an AST project detector, a sub-2-second local pre-flight build sandbox, and a local encrypted TLS gateway to the Vercel REST API v13.",
+        "What I Personally Built: Programmed the full MCP server specification in TypeScript, implemented AST framework auto-detection for Next.js/Vite/Remix/Astro, built the local secret isolation barrier that masks environment values from LLM prompts, designed the self-healing error diagnostic parser for cloud build logs, and published the official deploymcp npm package and landing portal.",
+        "Current Status & Result: Published production npm package (v2.0.0) with global CLI support (npx deploymcp setup), active open-source GitHub repository, and live web portal running at deploymcp.vercel.app with 20 autonomous deployment tools."
       ],
-      hardestTechnicalChallenge: "Executing string synthesis equations in real-time under a strict 10ms execution deadline to prevent audio cracking. Solved by writing the Karplus-Strong algorithm using optimized NumPy array operations, eliminating standard loop lookup overhead and reducing latency to sub-8ms.",
+      hardestTechnicalChallenge: "Achieving zero-trust secret isolation while enabling autonomous cloud environment synchronization without leaking sensitive credentials into the LLM context window. Solved by architecting a local cryptographic enclave middleware that intercepts environment configurations before they reach the Model Context Protocol layer. The AST scanner extracts and presents only sanitised variable names (e.g., DATABASE_URL, JWT_SECRET) to the AI assistant for parity validation, while the underlying values are encrypted and transmitted directly via authenticated local TLS pipelines to Vercel's REST API endpoints, completely isolating sensitive tokens from prompt memory.",
       learnings: [
-        "Digital Signal Processing (DSP) and wave synthesis modeling.",
-        "High-baud serial data transmission and latency isolation.",
-        "Sensor calibration and motion threshold filtering."
+        "Anthropic's Model Context Protocol (MCP) specification and Stdio JSON-RPC bidirectional communication.",
+        "Zero-trust credential shielding, local AST static analysis, and secure token isolation architectures.",
+        "Automated build telemetry parsing and algorithmic self-healing diagnostics for CI/CD pipelines.",
+        "npm package distribution, CLI tool ergonomics (npx deploymcp), and edge hosting on Vercel."
       ],
-      techStack: ["Python", "Arduino", "MPU6050", "NumPy", "Karplus-Strong Synthesis", "Serial Communication"],
+      techStack: ["TypeScript", "Node.js", "Model Context Protocol (MCP)", "Vercel REST API", "JSON-RPC", "AST Static Analysis", "Tailwind CSS", "npm package"],
       proofLinks: {
-        github: "https://github.com/Tusharjain-19/Air-Guitar",
-        linkedin: "https://www.linkedin.com/posts/tushar-jain-781149322_arduino-python-gesturecontrol-activity-7408202188344373248-HwjJ"
+        demo: "https://deploymcp.vercel.app/",
+        github: "https://github.com/Tusharjain-19/deploy-mcp"
       }
     },
     {

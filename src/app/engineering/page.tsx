@@ -71,18 +71,20 @@ export default function EngineeringPage() {
             As a Computer Science & Business Systems (CSBS) student at BMS College of Engineering (BMSCE) in Bengaluru, I design and build full-stack web applications with a focus on high concurrency, real-time database synchronization, and clean component-driven architecture.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <div className="p-6 bg-(--bg-secondary)/40 border border-(--border-color) rounded-2xl hover:border-(--accent) transition-all relative overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+            <div className="p-6 bg-(--bg-secondary)/40 border border-(--border-color) rounded-2xl hover:border-(--accent) transition-all relative overflow-hidden flex flex-col justify-between">
               <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
                 01
               </div>
-              <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
-                Multi-Tenant B2B SaaS & Offline-First POS
-              </h3>
-              <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                Engineered <strong className="text-(--text-primary)">RestaurantOS</strong> and <strong className="text-(--text-primary)">Billing Pro POS</strong> using React 19, TypeScript, Dexie.js (IndexedDB), and Supabase. Implemented PL/pgSQL database triggers for atomic inventory deductions and native ESC/POS thermal receipt printing over Bluetooth SPP/USB OTG for zero-latency cashier counters.
-              </p>
-              <div className="flex items-center gap-4">
+              <div>
+                <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
+                  Multi-Tenant B2B SaaS & Offline-First POS
+                </h3>
+                <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
+                  Engineered <strong className="text-(--text-primary)">RestaurantOS</strong> and <strong className="text-(--text-primary)">Billing Pro POS</strong> using React 19, TypeScript, Dexie.js (IndexedDB), and Supabase. Implemented PL/pgSQL database triggers for atomic inventory deductions and native ESC/POS thermal receipt printing over Bluetooth SPP/USB OTG for zero-latency cashier counters.
+                </p>
+              </div>
+              <div className="flex items-center gap-4 pt-2">
                 <Link href="/work/billing-pos" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
                   Billing Pro POS <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -92,19 +94,42 @@ export default function EngineeringPage() {
               </div>
             </div>
 
-            <div className="p-6 bg-(--bg-secondary)/40 border border-(--border-color) rounded-2xl hover:border-(--accent) transition-all relative overflow-hidden">
+            <div className="p-6 bg-(--bg-secondary)/40 border border-(--border-color) rounded-2xl hover:border-(--accent) transition-all relative overflow-hidden flex flex-col justify-between">
               <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
                 02
               </div>
-              <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
-                Educational Data Distribution & SEO
-              </h3>
-              <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                Built <strong className="text-(--text-primary)">NotesCSBS</strong>, a full-stack academic resource hub connecting Next.js with Supabase PostgreSQL and Google Drive APIs. Optimized metadata and document routes, driving over 1.17K+ organic clicks and 9.75K+ Google search impressions with a 12% CTR.
-              </p>
-              <Link href="/work/notescsbs" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
-                Explore NotesCSBS <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+              <div>
+                <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
+                  Autonomous DevOps & Model Context Protocol
+                </h3>
+                <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
+                  Built <strong className="text-(--text-primary)">Deploy MCP</strong>, an open-source Model Context Protocol server connecting AI editors (Cursor, Claude Desktop, Antigravity) to Vercel. Features 20 autonomous tools, under 2-second local pre-flight checks, self-healing build error diagnostics, and a zero-trust AST secret isolation layer.
+                </p>
+              </div>
+              <div className="pt-2">
+                <Link href="/work/deploy-mcp" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
+                  Explore Deploy MCP <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="p-6 bg-(--bg-secondary)/40 border border-(--border-color) rounded-2xl hover:border-(--accent) transition-all relative overflow-hidden flex flex-col justify-between">
+              <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
+                03
+              </div>
+              <div>
+                <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
+                  Educational Data Distribution & SEO
+                </h3>
+                <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
+                  Built <strong className="text-(--text-primary)">NotesCSBS</strong>, a full-stack academic resource hub connecting Next.js with Supabase PostgreSQL and Google Drive APIs. Optimized metadata and document routes, driving over 1.17K+ organic clicks and 9.75K+ Google search impressions with a 12% CTR.
+                </p>
+              </div>
+              <div className="pt-2">
+                <Link href="/work/notescsbs" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
+                  Explore NotesCSBS <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </ScrollReveal>
@@ -112,7 +137,7 @@ export default function EngineeringPage() {
         {/* SECTION 2: EMBEDDED SYSTEMS & IOT */}
         <ScrollReveal className="space-y-6">
           <div className="inline-block px-3 py-1 bg-(--bg-tertiary) border border-(--border-color) rounded-full text-xs font-mono uppercase tracking-widest text-(--accent)">
-            02. Embedded Systems & IoT Engineering
+            02. Embedded Systems & Hardware Prototyping
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-heading text-(--text-primary)">
             Hardware-Software Prototyping & Sensor Integration
@@ -142,13 +167,13 @@ export default function EngineeringPage() {
                 02
               </div>
               <h3 className="text-xl font-bold font-heading text-(--text-primary) mb-2">
-                Gestural Digital Audio Synthesizer
+                Offline Cabin Streaming Intranet Server
               </h3>
               <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                Created the <strong className="text-(--text-primary)">Air Guitar</strong> project, translating MPU6050 spatial metrics to acoustic signals via an Arduino over 115200 baud serial. Implemented Karplus-Strong string synthesis using optimized Python NumPy array operations to achieve sub-8ms gesture latency.
+                Created the <strong className="text-(--text-primary)">Indigo In-Flight (Air-Stream)</strong> project, an offline intranet streaming server designed for airplane cabins with zero external internet connectivity. Engineered HTML5 video buffering parameters and Dockerized local media routing to eliminate playback latency across multiple passenger devices simultaneously.
               </p>
-              <Link href="/work/air-guitar" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
-                Explore Air Guitar <ArrowUpRight className="w-3.5 h-3.5" />
+              <Link href="/work/indigo-inflight" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
+                Explore Indigo In-Flight <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
