@@ -1,145 +1,125 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
-import Script from "next/script";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
-import SmoothScroll from "@/components/SmoothScroll";
+import ShopShutterLoader from "@/components/ShopShutterLoader";
 import { MotionConfig } from "framer-motion";
-import { SoundProvider } from "@/hooks/useSound";
 import { ThemeProvider } from "@/hooks/useTheme";
-import SoundToggle from "@/components/SoundToggle";
-import ThemeToggle from "@/components/ThemeToggle";
-import "./globals.css";
-import Preloader from "@/components/Preloader";
-import Grain from "@/components/Grain";
 import StructuredData from "@/components/StructuredData";
 import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-heading",
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
 });
 
 const inter = Inter({
-  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.tusharjain.in'),
+  metadataBase: new URL("https://www.tusharjain.in"),
   title: {
-    default: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
-    template: "%s | Tushar Jain"
+    default: "Tushar Jain | CSBS Undergraduate & Product Builder",
+    template: "%s | Tushar Jain",
   },
-  description: "Tushar Jain — Computer Science and Business Systems (CSBS) Undergraduate, Full-Stack Developer, and Product Builder at BMS College of Engineering (BMSCE), Bengaluru. Building full-stack web apps, embedded IoT systems, and products like Jaipur Ride, NammaRide, PulsePredict, and NotesCSBS.",
-  keywords: [
-    "Tushar Jain", "Tushar Jain Jaipur", "Tushar Jain Bengaluru", "Tushar Jain BMSCE",
-    "Tushar Jain software engineer", "Tushar Jain developer", "Tushar Jain portfolio",
-    "tusharjain.in", "Tushar Jain resume", "Tushar Jain CV", "BMS College of Engineering",
-    "Computer Science and Business Systems", "CSBS BMSCE", "Jaipur Ride", "Namma Ride",
-    "PulsePredict", "NotesCSBS", "Billing Pro POS", "Invoice Pro", "RestaurantOS", "FlightDeck",
-    "ESP32 developer", "React developer Bengaluru", "Next.js developer India"
-  ],
+  description:
+    "CSBS undergraduate at BMSCE Bengaluru (CGPA 9.12). Builder of Jaipur Ride (2,000+ downloads), Namma Ride, PulsePredict, and Billing Pro POS.",
   authors: [{ name: "Tushar Jain", url: "https://www.tusharjain.in" }],
   creator: "Tushar Jain",
   publisher: "Tushar Jain",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
   alternates: {
-    canonical: 'https://www.tusharjain.in/',
+    canonical: "https://www.tusharjain.in/",
+    types: {
+      "text/plain": "/llms.txt",
+    },
   },
   robots: {
     index: true,
     follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   openGraph: {
-    title: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
-    description: "Computer Science and Business Systems (CSBS) Undergraduate, Full-Stack Developer, and Product Builder at BMS College of Engineering (BMSCE), Bengaluru. Building Jaipur Ride, NammaRide, PulsePredict, RestaurantOS & more.",
-    url: 'https://www.tusharjain.in',
-    siteName: 'Tushar Jain - Engineering Portfolio',
+    title: "Tushar Jain | CSBS Undergraduate & Product Builder",
+    description:
+      "CSBS undergraduate at BMSCE Bengaluru (CGPA 9.12). Builder of Jaipur Ride, Namma Ride, PulsePredict, and Billing Pro POS.",
+    url: "https://www.tusharjain.in",
+    siteName: "Tushar Jain",
     images: [
       {
-        url: '/pic2.jpeg',
-        width: 800,
-        height: 600,
-        alt: 'Tushar Jain - Computer Science and Business Systems (CSBS) Undergraduate at BMSCE, Bengaluru',
+        url: "/jaipur-ride-poster.png",
+        width: 1200,
+        height: 630,
+        alt: "Tushar Jain | Product Builder Portfolio",
       },
     ],
-    locale: 'en_IN',
-    type: 'website',
+    locale: "en_IN",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
-    description: "Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder at BMSCE, Bengaluru.",
-    images: ['/pic2.jpeg'],
+    card: "summary_large_image",
+    title: "Tushar Jain | CSBS Undergraduate & Product Builder",
+    description:
+      "CSBS undergraduate at BMSCE Bengaluru (CGPA 9.12). Builder of Jaipur Ride, Namma Ride, PulsePredict, and Billing Pro POS.",
+    images: ["/jaipur-ride-poster.png"],
   },
   verification: {
     google: "ymbVHAYENYHPBoHYqGZGjpqKBCY3_fOdkr3Wn4YNigU",
   },
-  category: 'technology',
 };
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0F0E" },
   ],
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  maximumScale: 5, // A11y: allow zooming
 };
 
 export default function RootLayout({
   children,
-  modal
+  modal,
 }: Readonly<{
   children: React.ReactNode;
   modal: React.ReactNode;
 }>) {
   return (
     <html lang="en" className="light" data-theme="light">
-      <head>
-        <Script
-          src="https://gstatic.com"
-          strategy="afterInteractive"
-        />
-      </head>
       <body
         suppressHydrationWarning
-        className={`${playfair.variable} ${inter.variable} antialiased bg-(--bg-primary) text-(--text-primary) transition-colors duration-500 font-body overflow-x-hidden w-full max-w-[100vw]`}
+        className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased bg-(--bg) text-(--ink) font-body min-h-screen flex flex-col`}
       >
         <ThemeProvider>
           <StructuredData />
-          <SoundProvider>
-              <Preloader />
-              <SmoothScroll />
-              <MotionConfig reducedMotion="user">
-                  <Cursor />
-                  <Grain />
-                  <ThemeToggle />
-                  <SoundToggle />
-                  <Navbar />
-                  <div className="pt-16 flex flex-col overflow-x-hidden w-full max-w-[100vw]">
-                      {children}
-                      {modal}
-                  </div>
-                  <Footer />
-              </MotionConfig>
-          </SoundProvider>
+          <MotionConfig reducedMotion="user">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[8px] focus:bg-(--accent) focus:text-white focus:text-sm focus:font-medium"
+            >
+              Skip to content
+            </a>
+            <Cursor />
+            <ShopShutterLoader />
+            <Navbar />
+            <div id="main-content" className="pt-20 sm:pt-22 flex-1 flex flex-col">
+              {children}
+              {modal}
+            </div>
+            <Footer />
+          </MotionConfig>
           <Analytics />
         </ThemeProvider>
       </body>

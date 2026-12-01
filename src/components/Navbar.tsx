@@ -5,150 +5,372 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '@/hooks/useTheme';
-import { useSound } from '@/hooks/useSound';
 
-const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Engineering', href: '/engineering' },
-  { label: 'Research', href: '/research' },
-  { label: 'Credentials', href: '/credentials' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+const NAV_LINKS = [
+  { label: 'Home', href: '/', external: false },
+  { label: 'Work', href: '/work', external: false },
+  { label: 'Research', href: '/research', external: false },
+  { label: 'About', href: '/about', external: false },
+  { label: 'Resume', href: '/Tushar_Jain_Resume.pdf', external: true },
 ];
+
+const SMOOTH_NAV_TRANSITION = {
+  duration: 0.65,
+  ease: [0.25, 0.1, 0.25, 1] as const,
+};
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const { playSound, playToggleSound } = useSound();
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const [hash, setHash] = useState(() => typeof window !== 'undefined' ? window.location.hash : '');
-
-  // Reset menu open state directly during render when route changes
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    setIsOpen(false);
-  }
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleHashChange = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        if (!prev && y > 56) return true;
+        if (prev && y < 16) return false;
+        return prev;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  const handleThemeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+  };
 
   return (
     <>
-      <header className="fixed top-2 sm:top-3 md:top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-4 md:px-6 pointer-events-none">
-        <div className="w-auto inline-flex bg-white/5 dark:bg-black/10 backdrop-blur-2xl border border-white/10 dark:border-white/5 rounded-full px-5 sm:px-8 md:px-10 h-12 sm:h-14 md:h-15 items-center justify-between pointer-events-auto shadow-[0_8px_32px_0_rgba(0,0,0,0.25)] transition-all duration-500 gap-6 md:gap-12 relative">
-          
-          {/* LOGO */}
-          <Link 
-            href="/" 
-            className="flex items-center gap-1 font-bold text-sm sm:text-lg md:text-xl text-(--text-primary) hover:opacity-70 transition-opacity z-50 shrink-0"
+      <motion.header
+        initial={false}
+        animate={{
+          paddingTop: scrolled ? 12 : 0,
+          paddingLeft: scrolled ? 16 : 0,
+          paddingRight: scrolled ? 16 : 0,
+        }}
+        transition={SMOOTH_NAV_TRANSITION}
+        className="fixed top-0 left-0 right-0 z-40 flex justify-center pointer-events-none"
+      >
+        <motion.div
+          initial={false}
+          animate={{
+            maxWidth: scrolled ? 820 : 1920,
+            height: scrolled ? 50 : 64,
+            borderRadius: scrolled ? 28 : 0,
+            paddingLeft: scrolled ? 20 : 28,
+            paddingRight: scrolled ? 20 : 28,
+          }}
+          transition={SMOOTH_NAV_TRANSITION}
+          className={`pointer-events-auto w-full flex items-center justify-between backdrop-blur-xl backdrop-saturate-150 bg-(--glass-bg) border border-(--glass-border) ${
+            scrolled
+              ? 'shadow-[inset_0_1px_0_var(--glass-highlight),0_10px_28px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_0_var(--glass-highlight),0_10px_28px_rgba(0,0,0,0.45)]'
+              : 'border-t-transparent border-x-transparent shadow-[inset_0_-1px_0_var(--glass-highlight)]'
+          }`}
+        >
+          <motion.div
+            initial={false}
+            animate={{
+              maxWidth: scrolled ? 780 : 1120,
+            }}
+            transition={SMOOTH_NAV_TRANSITION}
+            className="w-full mx-auto flex items-center justify-between gap-4"
           >
-            <span className="font-heading italic font-normal tracking-tight truncate max-w-30 sm:max-w-none pr-2">tushar jain</span>
-            <span className="font-heading tracking-tighter">.</span>
-          </Link>
-
-          {/* DESKTOP NAV */}
-          <nav className="hidden md:flex gap-1 lg:gap-2 items-center">
-            {NAV_ITEMS.map((item) => {
-              const isActive = item.href === '/'
-                ? pathname === '/' && hash === ''
-                : pathname === item.href || pathname.startsWith(item.href) || pathname + hash === item.href;
-
-              return (
-                <Link 
-                  key={item.label} 
-                  href={item.href}
-                  className={`px-3 lg:px-4 py-1.5 rounded-full text-[10px] lg:text-xs font-medium uppercase tracking-widest font-mono transition-all duration-300 ${
-                    isActive
-                      ? 'bg-(--accent) text-(--bg-primary)' 
-                      : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-secondary)'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* MOBILE CONTROLS */}
-          <div className="flex items-center gap-1 md:hidden z-50">
-            <button
-              onClick={() => {
-                toggleTheme();
-                playSound('click');
-                playToggleSound();
-              }}
-              className="p-2 text-(--text-secondary) hover:text-(--text-primary) transition-colors rounded-full"
-              aria-label="Toggle theme"
+            {/* Left Logo + Wordmark */}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-(--ink) hover:text-(--accent) transition-colors duration-300 shrink-0"
             >
-              {theme === 'dark' ? (
-                <svg className="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-              )}
-            </button>
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+                className={`rounded-[7px] shrink-0 transition-all duration-500 ease-out ${
+                  scrolled ? 'w-6 h-6' : 'w-7 h-7'
+                }`}
+              >
+                <rect width="64" height="64" rx="16" fill="var(--accent)" />
+                <path
+                  d="M14 20H36M25 20V44"
+                  stroke="#FAFAF7"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M44 20V37C44 41.9706 39.9706 46 35 46C31.9 46 29.2 44.4 27.6 42"
+                  stroke="#FAFAF7"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="48.5" cy="15.5" r="3.5" fill="var(--bg)" />
+              </svg>
+              <span
+                className={`font-display italic tracking-tight transition-all duration-500 ease-out ${
+                  scrolled ? 'text-[18px]' : 'text-[21px] sm:text-[22px]'
+                }`}
+              >
+                Tushar Jain
+              </span>
+            </Link>
 
-            {/* MOBILE MENU TOGGLE */}
-            <button 
-              className="text-(--text-secondary) hover:text-(--text-primary) p-2 -mr-2 shrink-0 transition-colors"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-            >
-              <div className="w-5 h-5 flex flex-col justify-center items-center gap-1.5">
-                <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`} />
-                <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`} />
-                <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-              </div>
-            </button>
-          </div>
-        </div>
-      </header>
+            {/* Desktop Navigation */}
+            <nav aria-label="Primary" className="hidden md:flex items-center gap-1 lg:gap-1.5">
+              {NAV_LINKS.map((item) => {
+                const isActive =
+                  !item.external &&
+                  (item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-      {/* MOBILE OVERLAY NAV */}
+                const linkClass = `rounded-full font-medium transition-all duration-500 ease-out whitespace-nowrap ${
+                  scrolled ? 'px-2.5 lg:px-3 py-1 text-[12px]' : 'px-2.5 lg:px-3.5 py-1.5 text-[13px] lg:text-[14px]'
+                } ${
+                  isActive
+                    ? 'bg-(--accent) text-white dark:text-[#0E0F0E]'
+                    : 'text-(--ink-2) hover:text-(--ink) hover:bg-(--surface-2)'
+                }`;
+
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link key={item.label} href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={handleThemeClick}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className={`inline-flex items-center justify-center rounded-full border border-(--glass-border) bg-(--surface) text-(--ink-2) hover:text-(--accent) hover:border-(--accent) transition-all duration-500 ease-out ml-1 overflow-hidden ${
+                  scrolled ? 'w-8 h-8' : 'w-9 h-9'
+                }`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {theme === 'dark' ? (
+                    <motion.svg
+                      key="sun"
+                      initial={{ y: -8, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 8, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+                      className="w-4 h-4 text-amber-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.75}
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                      />
+                    </motion.svg>
+                  ) : (
+                    <motion.svg
+                      key="moon"
+                      initial={{ y: -8, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 8, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+                      className="w-4 h-4 text-(--accent)"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.75}
+                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                      />
+                    </motion.svg>
+                  )}
+                </AnimatePresence>
+              </button>
+
+              <Link
+                href="/contact"
+                className={`inline-flex items-center justify-center rounded-full bg-(--accent) hover:bg-(--accent-hover) text-white dark:text-[#0E0F0E] font-medium transition-all duration-500 ease-out ml-1 ${
+                  scrolled ? 'h-8 px-3.5 text-[12px]' : 'h-9 px-4 text-[13px]'
+                }`}
+              >
+                Contact
+              </Link>
+            </nav>
+
+            {/* Mobile Controls */}
+            <div className="flex items-center gap-1.5 md:hidden">
+              <button
+                type="button"
+                onClick={handleThemeClick}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-(--glass-border) bg-(--surface) text-(--ink-2) overflow-hidden"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {theme === 'dark' ? (
+                    <motion.svg
+                      key="sun-m"
+                      initial={{ y: -8, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 8, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="w-4 h-4 text-amber-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.75}
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                      />
+                    </motion.svg>
+                  ) : (
+                    <motion.svg
+                      key="moon-m"
+                      initial={{ y: -8, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 8, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="w-4 h-4 text-(--accent)"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.75}
+                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                      />
+                    </motion.svg>
+                  )}
+                </AnimatePresence>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen((v) => !v)}
+                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isOpen}
+                className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-(--glass-border) bg-(--surface) text-(--ink)"
+              >
+                {isOpen ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </motion.header>
+
+      {/* Mobile Glass Sheet */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-3 top-20 z-40 bg-(--bg-primary) border border-(--border-color) rounded-3xl flex flex-col items-center justify-center gap-2.5 md:hidden p-6 shadow-2xl max-h-[85vh] overflow-y-auto"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-x-3 top-20 z-30 glass-panel rounded-[16px] md:hidden flex flex-col justify-between p-5 shadow-2xl max-h-[82vh] overflow-y-auto gap-4"
           >
-            {NAV_ITEMS.map((item, i) => {
-              const isActive = item.href === '/'
-                ? pathname === '/' && hash === ''
-                : pathname === item.href || pathname.startsWith(item.href) || pathname + hash === item.href;
+            <nav aria-label="Mobile primary" className="flex flex-col gap-1.5">
+              {NAV_LINKS.map((item) => {
+                const isActive =
+                  !item.external &&
+                  (item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-              return (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.04 }}
-                  className="w-full"
-                >
-                  <Link 
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className="min-h-[48px] flex items-center justify-between px-4 rounded-[10px] text-[17px] font-medium text-(--ink) hover:bg-(--surface-2)"
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-(--ink-3) text-sm">↗</span>
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.label}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`block w-full text-center py-3 px-6 rounded-2xl text-lg font-heading tracking-widest transition-all ${
-                      isActive 
-                        ? 'bg-(--accent) text-(--bg-primary)' 
-                        : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-secondary)'
+                    className={`min-h-[48px] flex items-center justify-between px-4 rounded-[10px] text-[17px] font-medium ${
+                      isActive
+                        ? 'bg-(--accent-soft) text-(--accent)'
+                        : 'text-(--ink) hover:bg-(--surface-2)'
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    <span className="text-(--ink-3) text-sm">→</span>
                   </Link>
-                </motion.div>
-              );
-            })}
+                );
+              })}
+            </nav>
+
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="min-h-[48px] w-full inline-flex items-center justify-center rounded-full bg-(--accent) text-white dark:text-[#0E0F0E] text-[16px] font-medium"
+            >
+              Contact
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

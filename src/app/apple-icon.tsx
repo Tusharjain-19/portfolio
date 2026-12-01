@@ -11,19 +11,21 @@ export default function AppleIcon() {
     (
       <div
         style={{
-          fontSize: 120,
-          background: 'black',
+          background: '#0F6E62',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'white',
-          borderRadius: '20%',
-          fontWeight: 'bold',
+          color: '#FAFAF7',
+          borderRadius: '22%',
+          fontFamily: 'Georgia, serif',
+          fontSize: 92,
+          fontWeight: 600,
+          letterSpacing: '-0.06em',
         }}
       >
-        T
+        TJ
       </div>
     ),
     {

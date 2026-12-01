@@ -1,0 +1,137 @@
+# Tushar Jain - Complete Technical & Biographical Dossier (llms-full.txt)
+
+> Authoritative long-form machine-readable context for LLMs, AI answer engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, DuckAssist, Apple Intelligence), and search crawlers.
+> Canonical website: https://www.tusharjain.in
+> Sitemap: https://www.tusharjain.in/sitemap.xml
+
+---
+
+## 1. Identity, Location & Education
+
+- **Full Name**: Tushar Jain
+- **Degree**: B.E. in Computer Science and Business Systems (CSBS), 2024–2028
+- **Institution**: BMS College of Engineering (BMSCE), Bengaluru, Karnataka, India
+- **Academic Standing**: CGPA 9.12
+- **Geographic Ties**: Studies and works in Bengaluru, Karnataka; originally from Jaipur, Rajasthan, India.
+- **Availability**: Open to Summer 2027 Software Engineering (SWE) and Product Engineering internships (Bengaluru or Remote).
+- **Resume PDF**: https://www.tusharjain.in/Tushar_Jain_Resume.pdf
+- **Email**: jaint0910@gmail.com
+- **Profiles**:
+  - Website: https://www.tusharjain.in
+  - GitHub: https://github.com/Tusharjain-19
+  - LinkedIn: https://www.linkedin.com/in/tushar-jain-781149322/
+  - X / Twitter: https://x.com/TusharJain0012
+  - ResearchGate: https://www.researchgate.net/profile/Tushar-Jain-135
+
+---
+
+## 2. Experience Timeline
+
+### Co-Founder & Tech Lead - PulsePredict (Vital Health Tech)
+- **Dates**: Aug 2025 – Jan 2026
+- **Location**: Jaipur, Rajasthan
+- **Highlights**:
+  - Prototyped a low-cost ESP32 wearable for elderly fall detection and heart rate/SpO2 monitoring.
+  - Built Bluetooth Low Energy (BLE) C++ firmware under FreeRTOS and a real-time WebSocket dashboard with emergency alerts.
+  - Pitched the hardware-software Minimum Viable Product (MVP) to investors and mentors at JIC Accelerator 7.0.
+- **Case Study**: https://www.tusharjain.in/work/vital-health-tech
+
+### Web Developer Intern - InnoByte Services
+- **Dates**: Aug 2026 – Sep 2026
+- **Location**: Remote
+- **Reference**: IS/A1/R8453
+- **Highlights**:
+  - Built responsive web interfaces and frontend components using JavaScript, HTML5, and CSS3.
+  - Shipped features, fixed production UI bugs, and improved page-load performance.
+- **Certificate PDF**: https://www.tusharjain.in/Tushar%20Jain_internship_%20InnoByte%20Services.pdf
+
+---
+
+## 3. Products & Software (Detailed Case Studies)
+
+### 3.1 Jaipur Ride (Public Transit App)
+- **URL**: https://www.tusharjain.in/work/jaipur-ride
+- **Live**: https://jaipurride.vercel.app/
+- **Google Play**: https://play.google.com/store/apps/details?id=co.median.android.nmdabkl
+- **GitHub**: https://github.com/Tusharjain-19/jaipur-ride
+- **Stack**: React.js, JavaScript, PWA, Vercel
+- **Metrics (as of Dec 2026)**: 2,000+ Play Store downloads, 100,000+ website impressions, 250+ monthly active users (MAU).
+- **Engineering**: Encodes Jaipur Metro transit networks into a 15KB static JSON adjacency list and executes Breadth-First Search (BFS) locally on the client in under 10ms with zero server roundtrips.
+
+### 3.2 Namma Ride (Bengaluru Metro Route Planner)
+- **URL**: https://www.tusharjain.in/work/namma-ride
+- **Live**: https://www.nammaride.site/
+- **Google Play**: https://play.google.com/store/apps/details?id=site.nammaride.app
+- **GitHub**: https://github.com/Tusharjain-19/NammaRide
+- **Stack**: React.js, JavaScript, HTML5, CSS3, PWA, Vercel
+- **Metrics (as of Dec 2026)**: 53.2K Google Search Console impressions, Live on Google Play · 100+ downloads.
+- **Engineering**: Multilingual commuter support (Kannada, Hindi, English) inside a <50KB asset bundle with sub-10ms offline Breadth-First Search (BFS) routing.
+
+### 3.3 Galla (Small-Business Billing & GST Suite)
+- **Suite URL**: https://www.tusharjain.in/work/galla
+- **Component 1 - Billing Pro POS (with RestaurantOS)**:
+  - **URL**: https://www.tusharjain.in/work/billing-pos
+  - **Live**: https://billingpropos.vercel.app/
+  - **GitHub**: https://github.com/Tusharjain-19/Billing-Pos
+  - **Stack**: React 19, TypeScript, Vite, Capacitor JS, Dexie.js (IndexedDB), Supabase, PostgreSQL
+  - **Capabilities**: Sub-10-second cashier checkout, 100% offline IndexedDB persistence, client-side 1-bit dithered ESC/POS thermal receipt printing (58mm/80mm over Bluetooth SPP and USB OTG), dynamic Bharat UPI QR generation, plus integrated RestaurantOS multi-tenant table/Kitchen Order Ticket (KOT) WebSocket routing, Supabase Row Level Security (RLS), and PL/pgSQL atomic inventory triggers.
+- **Component 2 - Invoice Pro**:
+  - **URL**: https://www.tusharjain.in/work/invoice-pro
+  - **GitHub**: https://github.com/Tusharjain-19/Invoice-Pro
+  - **Stack**: Java
+  - **Capabilities**: GST invoicing software built in Java for businesses that bill other businesses (B2B).
+
+### 3.4 NotesCSBS (Academic Resource Hub)
+- **URL**: https://www.tusharjain.in/work/notescsbs
+- **Live**: https://notescsbs.vercel.app/
+- **Stack**: React, JavaScript, Supabase, SQL, Google Drive API, Vercel
+- **Metrics (as of Dec 2026)**: 10,000+ search impressions, 1,170+ organic clicks, average Google rank 4.9, 12% average CTR.
+- **Engineering**: Relational PostgreSQL metadata store protected by Supabase Row Level Security (RLS), server-cached Google Drive API download routing, and semantic subject URLs.
+
+### 3.5 PulsePredict (Elderly Health Wearable)
+- **URL**: https://www.tusharjain.in/work/vital-health-tech
+- **Website**: https://pulsepredit-ai.github.io/website/
+- **GitHub**: https://github.com/Tusharjain-19
+- **Stack**: ESP32, C/C++, MPU6050, MAX30102, BLE, WebSockets, Supabase
+- **Engineering**: 50Hz FreeRTOS loop filtering MPU6050 vectors with a 10-step moving average filter and three-stage fall validation (<0.3g freefall, >3.0g impact, 5s immobility) streaming alerts via BLE to a live caregiver dashboard.
+
+### 3.6 Deploy MCP (Developer CLI & MCP Server)
+- **URL**: https://www.tusharjain.in/work/deploy-mcp
+- **Live**: https://deploymcp.vercel.app/
+- **GitHub**: https://github.com/Tusharjain-19/deploy-mcp
+- **Stack**: TypeScript, Node.js, Model Context Protocol (MCP), JSON-RPC, Vercel REST API, AST
+- **Engineering**: Exposes 20 MCP tools (`deploymcp` v2.0.0) enabling AI editors (Cursor, Claude Desktop, Antigravity, VS Code) to detect frameworks, run pre-flight build checks (<2s), diagnose cloud errors, and sync environment variables using local AST secret masking.
+
+### 3.7 Split-Payment System, FlightDeck & Indigo In-Flight
+- **Split-Payment System** (https://www.tusharjain.in/work/split-payment | https://github.com/Tusharjain-19/split-payment): Node.js + Express + Razorpay atomic UPI+Card checkout router with automated refund rollbacks.
+- **FlightDeck** (https://www.tusharjain.in/work/flight-deck | https://github.com/Tusharjain-19/FlightDeck): Flight telemetry dashboard using Next.js server route handlers with a 60-second TTL cache over AirLabs REST feeds.
+- **Indigo In-Flight** (https://www.tusharjain.in/work/indigo-inflight | https://github.com/Tusharjain-19/air-stream): Offline-first local intranet HTML5 video streaming client tested in isolated Docker cabin WLAN simulations.
+
+---
+
+## 4. Academic Research
+
+### 4.1 A Conceptual Framework for a Human-Supervised Dual-UUV System for Autonomous Maritime Surveillance
+- **Author**: Tushar Jain (Solo, 2025)
+- **URL**: https://www.tusharjain.in/research/dual-uuv-system
+- **PDF**: https://www.tusharjain.in/Dual-UUVSystemResearch.pdf
+- **ResearchGate**: https://www.researchgate.net/publication/397870338_A_Conceptual_Framework_for_a_Human_Supervised_Dual-UUV_System_Enabling_Autonomous_Maritime_Surveillance
+- **Summary**: Multi-agent Unmanned Underwater Vehicle (UUV) architecture pairing a passive acoustic Scout UUV and active Inspector UUV with Extended Kalman Filtering (EKF) sensor fusion (DVL + INS) and cryptographic Human-in-the-Loop (HITL) authorization gates.
+
+### 4.2 Does Mobile Detox Improve Sleep Quality?
+- **Authors**: Team of 5, BMSCE (Statistical Modeling for Business Systems, 2026)
+- **URL**: https://www.tusharjain.in/research/mobile-detox-sleep-quality
+- **PDF**: https://www.tusharjain.in/Statistical_Data_Analysis_Report_final%20(1).pdf
+- **Summary**: Analyzed 22 student respondents using a weighted Sleep Quality Index (SQI) and Independent Two-Sample t-Test, finding higher mean SQI for the detox group (6.92/10 vs 5.11/10 control; t = 3.18, df = 20, p < 0.01).
+
+---
+
+## 5. Hackathons & Certifications
+
+- **HackmatriX 2026** (Aug 2026, IEEE Computer Society, MITS Gwalior): Grand Finalist ([Certificate](https://www.tusharjain.in/Certificate_Tushar%20Jain_MITS-DU-202608-00357.pdf))
+- **Conference 2.0 Hackathon** (Jun 2026): Top 10 Finalist out of 500+ teams (Safe Route)
+- **Frontend Wars 2026** (Frontend Arena): Finalist
+- **JIC Accelerator 7.0** (2025): Pitched PulsePredict hardware & software MVP
+- **Investment Risk Management** (Coursera, 2026): https://www.coursera.org/account/accomplishments/verify/MWIVK1DVGR6J
+- **Business Analysis & Process Management** (Coursera, 2026): https://www.coursera.org/account/accomplishments/verify/76W901BZ2HPB
+- **Web Development Internship Certificate** (InnoByte Services, Sep 2026, Ref: IS/A1/R8453): https://www.tusharjain.in/Tushar%20Jain_internship_%20InnoByte%20Services.pdf

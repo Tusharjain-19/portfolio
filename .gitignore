@@ -40,8 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# skill & prompt files
-premium-web-design-skill.md
+# markdown files (ignore all except README.md)
+*.md
+!README.md
 
 # resume generator & html build files
 *_html.pdf

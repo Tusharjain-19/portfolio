@@ -1,153 +1,310 @@
-
 import React from 'react';
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { PORTFOLIO } from '@/data/portfolio';
-import ScrollReveal from '@/components/ScrollReveal';
 
-export const metadata = {
-  title: "About Tushar Jain | Software Developer & Systems Engineer",
-  description: "Learn about Tushar Jain, a Computer Science & Business Systems student at BMS College of Engineering (BMSCE), Bengaluru. Discover his journey in full-stack web development, IoT, and building impact-driven products.",
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Background, experience timeline, BMSCE CSBS education (CGPA 9.12), skills, and credentials of Tushar Jain.',
   alternates: {
-    canonical: "https://www.tusharjain.in/about",
+    canonical: 'https://www.tusharjain.in/about',
   },
   openGraph: {
-    title: "About Tushar Jain | Software Developer & Systems Engineer",
-    description: "Learn about Tushar Jain, a Computer Science & Business Systems student at BMS College of Engineering (BMSCE), Bengaluru. Discover his journey in full-stack web development, IoT, and building impact-driven products.",
-    url: "https://www.tusharjain.in/about",
-    siteName: "Tushar Jain - Engineering Portfolio",
-    type: "profile",
-    images: [
-      {
-        url: "/pic2.jpeg",
-        width: 800,
-        height: 600,
-        alt: "Tushar Jain - BMSCE Bengaluru",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Tushar Jain | Software Developer & Systems Engineer",
-    description: "Learn about Tushar Jain, a Computer Science & Business Systems student at BMS College of Engineering (BMSCE), Bengaluru.",
-    images: ["/pic2.jpeg"],
+    title: 'About | Tushar Jain',
+    description:
+      'Background, experience timeline, BMSCE CSBS education (CGPA 9.12), skills, and credentials of Tushar Jain.',
+    url: 'https://www.tusharjain.in/about',
+    type: 'profile',
   },
 };
 
+const PRINCIPLES = [
+  {
+    title: 'Measure utility, not lines of code',
+    detail: 'I ship small products into real hands early and iterate from actual usage and search metrics.',
+  },
+  {
+    title: 'Work cleanly without reliable internet',
+    detail: 'Commuters underground and small shop counters need local-first storage and fast client logic.',
+  },
+  {
+    title: 'Bridge business constraints and systems',
+    detail: 'CSBS training shapes how I balance unit economics, hardware BOM costs, and database reliability.',
+  },
+];
+
 export default function AboutPage() {
   return (
-    <main className="theme-jaisalmer bg-(--bg-primary) text-(--text-primary) selection:bg-(--accent) selection:text-(--bg-primary) transition-colors duration-500 font-body relative overflow-hidden">
-      
-      {/* Dot Grid Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
-           style={{
-             backgroundImage: 'radial-gradient(circle at 2px 2px, var(--border-color) 1px, transparent 0)',
-             backgroundSize: '48px 48px'
-           }}
-      />
+    <main className="text-(--ink) py-12 sm:py-16">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-6 space-y-16 sm:space-y-24">
+        {/* 1. STORY */}
+        <header className="space-y-6 border-b border-(--border) pb-10">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-(--accent)">
+            Background &amp; timeline
+          </p>
+          <h1 className="font-display text-[34px] sm:text-[48px] font-normal leading-[1.1] tracking-[-0.015em] text-(--ink)">
+            About
+          </h1>
 
-      <div className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-16 pt-24 sm:pt-32 pb-16 sm:pb-24 max-w-4xl mx-auto space-y-16 sm:space-y-24">
-        
-        {/* PAGE TITLE */}
-        <header className="text-center space-y-6 sm:space-y-8 pb-10 border-b border-(--border-color)">
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold font-heading text-(--text-primary) tracking-tight">
-              The Journey
-            </h1>
-            <p className="text-xl sm:text-2xl text-(--text-secondary) font-light max-w-2xl mx-auto">
-                My background, experience, and why I love building things.
+          <div className="space-y-4 text-[16px] sm:text-[17px] text-(--ink-2) leading-[1.65] max-w-[68ch]">
+            <p>
+              I am pursuing a B.E. in Computer Science and Business Systems (CSBS) at BMS College of Engineering (BMSCE), Bengaluru (CGPA 9.12). I chose CSBS because it pairs core engineering (data structures, databases, and operating systems) with statistical modeling, finance, and operations.
             </p>
+            <p>
+              I build practical software and hardware products that solve everyday bottlenecks: offline metro planners in Jaipur and Bengaluru (2,000+ Play Store downloads), billing and GST tools for small shops, an academic notes hub (10,000+ search impressions), and an ESP32 elderly safety wearable.
+            </p>
+            <p>
+              Next, I am looking for Summer 2027 software engineering or product engineering internships where I can own customer-facing features, work close to metrics, and ship reliable systems.
+            </p>
+          </div>
         </header>
 
-        {/* SECTION 1 - About Me */}
-        <ScrollReveal className="relative pl-6 sm:pl-12 border-l border-(--accent-muted)">
-            <div className="absolute -left-1.25 top-2 w-2 h-2 rounded-full bg-(--accent)" />
-            <h2 className="text-sm font-mono text-(--accent) mb-4 uppercase tracking-[0.2em]">01. About Me</h2>
-            <div className="space-y-6 text-lg sm:text-xl text-(--text-secondary) leading-relaxed font-light">
-                <p>
-                    I am a Computer Science & Business Systems student at BMS College of Engineering, Bengaluru. I build software, web applications, and embedded hardware designed to solve practical problems for real people.
+        {/* 2. HOW I WORK */}
+        <section aria-labelledby="principles-heading" className="space-y-6">
+          <h2 id="principles-heading" className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.01em] text-(--ink)">
+            How I work
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PRINCIPLES.map((item, idx) => (
+              <div
+                key={item.title}
+                className="p-6 glass-panel rounded-[12px] space-y-2 relative overflow-hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 right-4 font-mono text-[48px] leading-none font-black text-(--ink) opacity-[0.05] select-none pointer-events-none"
+                >
+                  0{idx + 1}
+                </span>
+                <span className="font-mono text-[12px] text-(--accent) relative z-10">0{idx + 1}</span>
+                <h3 className="text-[18px] font-semibold text-(--ink) relative z-10">{item.title}</h3>
+                <p className="text-[15px] text-(--ink-2) leading-[1.6] relative z-10">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. EXPERIENCE TIMELINE */}
+        <section id="experience" aria-labelledby="experience-timeline-heading" className="space-y-8 scroll-mt-24">
+          <h2 id="experience-timeline-heading" className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.01em] text-(--ink)">
+            Experience
+          </h2>
+
+          <div className="relative border-l border-(--border) pl-6 sm:pl-8 space-y-10 ml-2">
+            {PORTFOLIO.experience.map((exp, idx) => (
+              <div key={exp.id} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-(--accent) ring-4 ring-(--bg)"
+                />
+                <div className="p-6 glass-panel rounded-[12px] space-y-4 relative overflow-hidden">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2 right-5 font-mono text-[56px] leading-none font-black text-(--ink) opacity-[0.04] select-none pointer-events-none"
+                  >
+                    0{idx + 1}
+                  </span>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                    <h3 className="text-[18px] sm:text-[20px] font-semibold text-(--ink)">
+                      {exp.role} · {exp.company}
+                    </h3>
+                    <span className="font-mono text-[13px] text-(--ink-3) shrink-0">
+                      {exp.period} · {exp.location}
+                    </span>
+                  </div>
+
+                  <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-(--ink-2) leading-[1.6] max-w-[68ch]">
+                    {exp.bullets.map((bullet, i) => (
+                      <li key={i}>{bullet}</li>
+                    ))}
+                  </ul>
+
+                  <div>
+                    {exp.isExternal ? (
+                      <a
+                        href={exp.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[14px] font-medium text-(--accent) hover:underline underline-offset-4"
+                      >
+                        {exp.linkLabel} →
+                      </a>
+                    ) : (
+                      <Link
+                        href={exp.link}
+                        className="text-[14px] font-medium text-(--accent) hover:underline underline-offset-4"
+                      >
+                        {exp.linkLabel} →
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. EDUCATION CARD */}
+        <section aria-labelledby="education-heading" className="space-y-6">
+          <h2 id="education-heading" className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.01em] text-(--ink)">
+            Education
+          </h2>
+          <div className="p-6 sm:p-8 glass-panel rounded-[12px] flex flex-col md:flex-row md:items-start justify-between gap-6">
+            <div className="space-y-3 max-w-[68ch]">
+              <h3 className="text-[20px] font-semibold text-(--ink)">
+                {PORTFOLIO.education.college}
+              </h3>
+              <p className="text-[16px] text-(--ink-2)">
+                {PORTFOLIO.education.degree}
+              </p>
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-(--ink-3) mb-2">
+                  Relevant coursework
                 </p>
-                <p>
-                    My work spans clean frontend UIs, backend API logic, and hardware microcontrollers. I focus on building straightforward tools that people can easily use.
-                </p>
+                <div className="flex flex-wrap gap-2">
+                  {PORTFOLIO.education.courses.map((course) => (
+                    <span
+                      key={course}
+                      className="px-3 py-1 rounded-full text-[13px] bg-(--surface-2) border border-(--border) text-(--ink-2)"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-        </ScrollReveal>
-
-        {/* SECTION 2 - Solving Real Problems */}
-        <ScrollReveal className="relative pl-6 sm:pl-12 border-l border-(--accent-muted)">
-             <div className="absolute -left-1.25 top-2 w-2 h-2 rounded-full bg-(--accent)" />
-             <h2 className="text-sm font-mono text-(--accent) mb-4 uppercase tracking-[0.2em]">02. Solving Real Problems</h2>
-             <div className="space-y-6 text-lg sm:text-xl text-(--text-secondary) leading-relaxed font-light">
-                <p>
-                    Every project I&apos;ve built was created to solve a real headache. <strong>NotesCSBS</strong> was built to organize scattered college study notes. <strong>Jaipur Ride</strong> was made so commuters don&apos;t have to decipher confusing messages to catch the metro.
-                </p>
-                <p>
-                    I believe in getting working prototypes into users&apos; hands quickly: build the core app, test it with real users, fix what breaks, and refine it based on real feedback.
-                </p>
-             </div>
-        </ScrollReveal>
-
-        {/* SECTION 3 - Hardware & Health */}
-        <ScrollReveal className="relative pl-6 sm:pl-12 border-l border-(--accent-muted)">
-             <div className="absolute -left-1.25 top-2 w-2 h-2 rounded-full bg-(--accent)" />
-             <h2 className="text-sm font-mono text-(--accent) mb-4 uppercase tracking-[0.2em]">03. Hardware & Health Tech</h2>
-             <div className="space-y-6 text-lg sm:text-xl text-(--text-secondary) leading-relaxed font-light">
-                <p>
-                    Software is great, but combining it with hardware creates tangible impact. Working on <strong>PulsePredict</strong> (Vital Health Tech) taught me how software connects with real-world sensors.
-                </p>
-                <p>
-                    Building an affordable wearable for elderly safety meant tuning motion sensors to prevent fake fall alerts and making reliable tech accessible to everyday families.
-                </p>
-             </div>
-        </ScrollReveal>
-
-        {/* SECTION 4 - How I Work */}
-        <ScrollReveal className="relative pl-6 sm:pl-12 border-l border-(--accent-muted)">
-             <div className="absolute -left-1.25 top-2 w-2 h-2 rounded-full bg-(--accent)" />
-             <h2 className="text-sm font-mono text-(--accent) mb-4 uppercase tracking-[0.2em]">04. How I Work</h2>
-             <ul className="grid sm:grid-cols-2 gap-8 text-(--text-secondary) font-light mt-8">
-                <li className="p-6 border border-(--border-color) bg-(--bg-secondary) rounded-2xl hover:border-(--accent) transition-colors relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
-                        01
-                    </div>
-                    <strong className="block text-(--text-primary) font-heading text-2xl mb-2">Simplicity</strong>
-                    Clean interfaces that work intuitively without needing an instruction manual.
-                </li>
-                <li className="p-6 border border-(--border-color) bg-(--bg-secondary) rounded-2xl hover:border-(--accent) transition-colors relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
-                        02
-                    </div>
-                    <strong className="block text-(--text-primary) font-heading text-2xl mb-2">End-to-End</strong>
-                    From database tables down to hardware microchips, I build the complete solution.
-                </li>
-             </ul>
-        </ScrollReveal>
-
-        {/* SECTION 5 - Research & Engineering Philosophy */}
-        <ScrollReveal className="relative pl-6 sm:pl-12 border-l border-(--accent-muted)">
-             <div className="absolute -left-1.25 top-2 w-2 h-2 rounded-full bg-(--accent)" />
-             <h2 className="text-sm font-mono text-(--accent) mb-4 uppercase tracking-[0.2em]">05. Engineering Principles</h2>
-             <div className="space-y-6 text-lg sm:text-xl text-(--text-secondary) leading-relaxed font-light">
-                <p>
-                    My engineering philosophy focuses on building scalable software architectures, interactive developer portfolios, and advanced physical hardware systems. I specialize in designing fullstack web applications and SaaS platforms optimized with pessimistic transaction locks, composite index lookups, and real-time database subscriptions.
-                </p>
-                <p>
-                    In robotics and embedded systems engineering, my research investigates cooperative pathfinding, multi-agent autonomous underwater vehicle coordination, and sensor fusion navigation algorithms. Fusing data from Doppler Velocity Logs and Inertial Navigation Systems using Extended Kalman Filtering, I design robust, human-supervised control loops. By writing low-level microcontroller firmware under FreeRTOS, I build responsive physical instruments, gestural synthesizers, and health wearables that bridge the digital-physical divide.
-                </p>
-             </div>
-        </ScrollReveal>
-
-        {/* CTA */}
-        <ScrollReveal className="pt-16 border-t border-(--border-color) text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading mb-8 text-(--text-primary)">Let&apos;s build something together.</h2>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <Link href="/projects" className="px-8 py-4 bg-(--accent) text-(--bg-primary) font-bold rounded-full hover:scale-105 transition-transform tracking-wide">
-                    View Projects
-                </Link>
-                 <a href={`mailto:${PORTFOLIO.profile.socials.email}`} className="px-8 py-4 border border-(--accent) text-(--accent) font-bold rounded-full hover:bg-(--accent) hover:text-(--bg-primary) transition-all tracking-wide">
-                    Send Me an Email
-                </a>
+            <div className="flex md:flex-col md:items-end justify-between gap-2 shrink-0">
+              <span className="font-mono text-[14px] text-(--ink-2)">
+                {PORTFOLIO.education.period}
+              </span>
+              <span className="font-mono text-[24px] font-medium text-(--accent) tabular-nums">
+                CGPA {PORTFOLIO.education.cgpa}
+              </span>
             </div>
-        </ScrollReveal>
+          </div>
+        </section>
 
+        {/* 5. SKILLS (4 GROUPS) */}
+        <section aria-labelledby="skills-heading" className="space-y-6">
+          <h2 id="skills-heading" className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.01em] text-(--ink)">
+            Skills
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {Object.entries(PORTFOLIO.skillsGrouped).map(([group, items]) => (
+              <div
+                key={group}
+                className="p-6 glass-panel rounded-[12px] space-y-3"
+              >
+                <h3 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">
+                  {group}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 rounded-full text-[13px] bg-(--surface-2) border border-(--border) text-(--ink)"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. CREDENTIALS (#credentials) */}
+        <section id="credentials" aria-labelledby="credentials-heading" className="space-y-8 scroll-mt-24">
+          <div className="space-y-2">
+            <h2 id="credentials-heading" className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.01em] text-(--ink)">
+              Credentials &amp; recognition
+            </h2>
+            <p className="text-[15px] text-(--ink-2)">
+              Hackathon results followed by coursework and internship certifications.
+            </p>
+          </div>
+
+          <div className="glass-panel rounded-[12px] overflow-hidden">
+            <div className="divide-y divide-(--border)">
+              {/* Hackathons first */}
+              {PORTFOLIO.hackathons.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-5 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-baseline"
+                >
+                  <div className="md:col-span-4 font-semibold text-[15px] text-(--ink)">
+                    {item.achievement}
+                  </div>
+                  <div className="md:col-span-3 text-[14px] text-(--ink-2)">
+                    {item.issuer}
+                  </div>
+                  <div className="md:col-span-2 font-mono text-[13px] text-(--ink-3)">
+                    {item.date}
+                  </div>
+                  <div className="md:col-span-3 md:text-right">
+                    {item.certificateUrl ? (
+                      <a
+                        href={item.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[14px] font-medium text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
+                      >
+                        View certificate →
+                      </a>
+                    ) : item.imageUrl ? (
+                      <a
+                        href={item.imageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[14px] font-medium text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
+                      >
+                        View proof →
+                      </a>
+                    ) : (
+                      <span className="text-[13px] text-(--ink-3)">Demo pitch</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {/* Certifications second */}
+              {PORTFOLIO.certifications.map((cert) => (
+                <div
+                  key={cert.verifyCode}
+                  className="p-5 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-baseline"
+                >
+                  <div className="md:col-span-4 flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[15px] text-(--ink)">
+                      {cert.title}
+                    </span>
+                    {cert.isThirdPartyVerified && (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-(--accent-soft) text-(--accent)">
+                        Verified
+                      </span>
+                    )}
+                  </div>
+                  <div className="md:col-span-3 text-[14px] text-(--ink-2)">
+                    {cert.issuer}
+                  </div>
+                  <div className="md:col-span-2 font-mono text-[13px] text-(--ink-3)">
+                    {cert.date}
+                  </div>
+                  <div className="md:col-span-3 md:text-right">
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14px] font-medium text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
+                    >
+                      View certificate →
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

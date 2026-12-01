@@ -5,185 +5,163 @@ interface StructuredDataProps {
 }
 
 export default function StructuredData({ data }: StructuredDataProps) {
-  // Primary Person schema  -  the most important for name searches
   const personData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://www.tusharjain.in/#person",
-    "name": "Tushar Jain",
-    "givenName": "Tushar",
-    "familyName": "Jain",
-    "alternateName": [
-      "tusharjain", "Tushar Jain BMSCE", "Tushar Jain Bengaluru", "Tushar Jain Jaipur", 
-      "Tushar Jain India", "Tushar Jain Rajasthan", 
-      "Tushar J", "Jain Tushar", "tushar-jain"
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://www.tusharjain.in/#person',
+    name: 'Tushar Jain',
+    givenName: 'Tushar',
+    familyName: 'Jain',
+    alternateName: [
+      'tusharjain',
+      'Tushar Jain BMSCE',
+      'Tushar Jain CSBS',
+      'Tushar Jain Bengaluru',
+      'Tushar Jain Jaipur',
+      'tusharjain.in',
     ],
-    "birthPlace": {
-      "@type": "Place",
-      "name": "Jaipur",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Jaipur",
-        "addressRegion": "Rajasthan",
-        "addressCountry": "IN"
-      }
+    jobTitle: PORTFOLIO.profile.role,
+    url: 'https://www.tusharjain.in',
+    mainEntityOfPage: 'https://www.tusharjain.in',
+    image: 'https://www.tusharjain.in/jaipur-ride-poster.png',
+    email: `mailto:${PORTFOLIO.profile.socials.email}`,
+    knowsLanguage: ['English', 'Hindi'],
+    nationality: {
+      '@type': 'Country',
+      name: 'India',
     },
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Bengaluru",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
-        "addressRegion": "Karnataka",
-        "addressCountry": "IN"
-      }
+    birthPlace: {
+      '@type': 'Place',
+      name: 'Jaipur, Rajasthan, India',
     },
-    "jobTitle": PORTFOLIO.profile.role,
-    "url": "https://www.tusharjain.in",
-    "image": "https://www.tusharjain.in/pic2.jpeg",
-    "email": `mailto:${PORTFOLIO.profile.socials.email}`,
-    "sameAs": [
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Bengaluru, Karnataka, India',
+    },
+    sameAs: [
       PORTFOLIO.profile.socials.linkedin,
       PORTFOLIO.profile.socials.github,
       PORTFOLIO.profile.socials.twitter,
-      "https://www.researchgate.net/profile/Tushar-Jain-135",
+      'https://www.researchgate.net/profile/Tushar-Jain-135',
     ],
-    "description": PORTFOLIO.profile.bio,
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "BMS College of Engineering",
-      "alternateName": ["BMSCE", "BMS College", "BMS"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
-        "addressRegion": "Karnataka",
-        "addressCountry": "IN"
-      }
+    description: PORTFOLIO.profile.bio,
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'BMS College of Engineering',
+      alternateName: ['BMSCE'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bengaluru',
+        addressRegion: 'Karnataka',
+        addressCountry: 'IN',
+      },
     },
-    "knowsAbout": [
-      ...PORTFOLIO.skills,
-      "RestaurantOS", "FlightDeck", "Jaipur Ride", "Namma Ride", "PulsePredict AI",
-      "Billing Pro POS", "Invoice Pro", "NotesCSBS", "Embedded Systems",
-      "Offline-First Systems", "Dexie.js", "Capacitor JS", "ESC/POS Printing",
-      "Full Stack Development", "MVP Development", "ESP32", "Arduino",
-      "React.js", "Next.js", "Node.js", "Supabase", "Vercel"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "Karnataka",
-      "addressCountry": "IN"
-    },
-    "nationality": {
-      "@type": "Country",
-      "name": "India"
-    }
+    hasCredential: PORTFOLIO.certifications.map((cert) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: cert.title,
+      credentialCategory: 'certificate',
+      recognizedBy: {
+        '@type': 'Organization',
+        name: cert.issuer,
+      },
+    })),
+    knowsAbout: PORTFOLIO.skills,
   };
 
-  // Website schema  -  helps with sitelinks in search results
   const websiteData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://www.tusharjain.in/#website",
-    "url": "https://www.tusharjain.in",
-    "name": "Tushar Jain - Engineering Portfolio",
-    "alternateName": ["tusharjain.in", "Tushar Jain Portfolio", "Tushar Jain BMSCE Portfolio"],
-    "description": "Portfolio of Tushar Jain, Engineering Student at BMS College of Engineering (BMSCE), Bengaluru.",
-    "publisher": {
-      "@id": "https://www.tusharjain.in/#person"
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://www.tusharjain.in/#website',
+    url: 'https://www.tusharjain.in',
+    name: 'Tushar Jain',
+    alternateName: ['tusharjain.in', 'Tushar Jain Portfolio', 'Tushar Jain BMSCE'],
+    description: PORTFOLIO.profile.bio,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@id': 'https://www.tusharjain.in/#person',
     },
-    "inLanguage": "en-IN",
   };
 
-  // ProfilePage schema  -  tells Google this is an authoritative profile
-  const profileData = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": "https://www.tusharjain.in/#profilepage",
-    "mainEntity": {
-      "@id": "https://www.tusharjain.in/#person"
+  const profilePageData = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': 'https://www.tusharjain.in/#profilepage',
+    url: 'https://www.tusharjain.in',
+    mainEntity: {
+      '@id': 'https://www.tusharjain.in/#person',
     },
-    "dateCreated": "2025-01-01",
-    "dateModified": new Date().toISOString().split('T')[0],
+    dateCreated: '2025-01-01',
+    dateModified: '2026-12-02',
   };
 
-  // Breadcrumb schema  -  helps Google show the path in search results
-  const breadcrumbData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.tusharjain.in"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Projects",
-        "item": "https://www.tusharjain.in/projects"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Engineering",
-        "item": "https://www.tusharjain.in/engineering"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "About",
-        "item": "https://www.tusharjain.in/about"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "name": "Contact",
-        "item": "https://www.tusharjain.in/contact"
-      }
-    ]
+  const projectsItemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Products & Software by Tushar Jain',
+    itemListElement: PORTFOLIO.projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: project.title,
+      url: `https://www.tusharjain.in/work/${project.slug}`,
+      description: project.oneLineSummary,
+    })),
   };
 
-  // Project schema
-  const projectsSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Tushar Jain's Projects",
-    "itemListElement": PORTFOLIO.projects.map((project, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "CreativeWork",
-        "name": project.title,
-        "description": project.oneLineSummary,
-        "url": `https://www.tusharjain.in/work/${project.slug}`,
-        "techStack": project.techStack
-      }
-    }))
+  const faqData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Who is Tushar Jain?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain is a Computer Science and Business Systems (CSBS) undergraduate at BMS College of Engineering (BMSCE), Bengaluru (CGPA 9.12), originally from Jaipur, Rajasthan. He builds web apps, small-business software, and embedded IoT products.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What products has Tushar Jain built and shipped?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain built Jaipur Ride (2,000+ Play Store downloads, 100,000+ website impressions, 250+ monthly active users), Namma Ride (53.2K search impressions, 100+ Play Store downloads), NotesCSBS (10,000+ search impressions, 1,170+ organic clicks, average Google rank 4.9), Galla (Billing Pro POS + Invoice Pro), PulsePredict (ESP32 elderly wearable pitched at JIC Accelerator 7.0), and Deploy MCP.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is Galla by Tushar Jain?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Galla is a two-product small-business billing suite combining Billing Pro POS (an offline-first React/IndexedDB POS with RestaurantOS table/KOT sync and ESC/POS thermal printing at billingpropos.vercel.app) and Invoice Pro (Java B2B GST invoicing software).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What work experience and internships does Tushar Jain have?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain was Co-Founder & Tech Lead at PulsePredict (Vital Health Tech, Aug 2025 – Jan 2026 in Jaipur), prototyping an ESP32 elderly health wearable pitched at JIC Accelerator 7.0, and worked as a Web Developer Intern at InnoByte Services (Aug 2026 – Sep 2026, Remote).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What research has Tushar Jain worked on?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'He authored a conceptual framework for a Human-Supervised Dual-UUV System for Autonomous Maritime Surveillance (published on ResearchGate) and contributed to a 5-member BMSCE Statistical Modeling team study on whether mobile detox improves sleep quality (t = 3.18, df = 20, p < 0.01).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How can recruiters contact Tushar Jain or view his resume?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain is open to Summer 2027 SWE and product engineering internships. His resume PDF is at https://www.tusharjain.in/Tushar_Jain_Resume.pdf and he can be reached via jaint0910@gmail.com or https://www.linkedin.com/in/tushar-jain-781149322/.',
+        },
+      },
+    ],
   };
 
-  // Certification schema
-  const certificationsSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Tushar Jain's Certifications",
-    "itemListElement": PORTFOLIO.certifications.map((cert, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "EducationalOccupationalCredential",
-        "name": cert.title,
-        "credentialCategory": "Professional Certification",
-        "recognizedBy": {
-          "@type": "Organization",
-          "name": cert.issuer
-        }
-      }
-    }))
-  };
-
-  // If custom data is passed (for project/research pages), render that alongside defaults
   if (data) {
     return (
       <>
@@ -199,7 +177,6 @@ export default function StructuredData({ data }: StructuredDataProps) {
     );
   }
 
-  // Default: render Person + Website + ProfilePage + Breadcrumb + Projects + Certifications schemas
   return (
     <>
       <script
@@ -212,19 +189,15 @@ export default function StructuredData({ data }: StructuredDataProps) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageData) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsItemList) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(certificationsSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
     </>
   );

@@ -1,142 +1,256 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState, useRef } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useVelocity,
+  useAnimationFrame,
+  AnimatePresence,
+} from 'framer-motion';
+
+type CursorVariant = 'default' | 'link' | 'view' | 'text';
+
+interface InkDrop {
+  id: number;
+  x: number;
+  y: number;
+}
 
 export default function Cursor() {
-  const [cursorText, setCursorText] = useState("");
-  const [cursorVariant, setCursorVariant] = useState<"default" | "hover" | "text" | "click">("default");
-  const [isClicking, setIsClicking] = useState(false);
-  
-  // High-performance MotionValues
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [variant, setVariant] = useState<CursorVariant>('default');
+  const [label, setLabel] = useState('');
+  const [isPressed, setIsPressed] = useState(false);
+  const [inkDrops, setInkDrops] = useState<InkDrop[]>([]);
+  const dropId = useRef(0);
+
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
-  
-  // Smooth spring physics for follower ring
-  const ringX = useSpring(mouseX, { damping: 28, stiffness: 450 });
-  const ringY = useSpring(mouseY, { damping: 28, stiffness: 450 });
-  
-  // Sharper spring for center dot
-  const dotX = useSpring(mouseX, { damping: 40, stiffness: 900 });
-  const dotY = useSpring(mouseY, { damping: 40, stiffness: 900 });
+
+  // Brush halo lags smoothly behind the nib like ink on paper
+  const haloX = useSpring(mouseX, { damping: 26, stiffness: 320, mass: 0.5 });
+  const haloY = useSpring(mouseY, { damping: 26, stiffness: 320, mass: 0.5 });
+
+  // Precision calligraphic nib tracks tightly
+  const nibX = useSpring(mouseX, { damping: 42, stiffness: 950, mass: 0.2 });
+  const nibY = useSpring(mouseY, { damping: 42, stiffness: 950, mass: 0.2 });
+
+  const velX = useVelocity(haloX);
+  const velY = useVelocity(haloY);
+
+  const stretchX = useMotionValue(1);
+  const stretchY = useMotionValue(1);
+  const angle = useMotionValue(0);
+
+  useAnimationFrame(() => {
+    if (!enabled || variant === 'view') {
+      stretchX.set(1);
+      stretchY.set(1);
+      return;
+    }
+    const vx = velX.get();
+    const vy = velY.get();
+    const speed = Math.min(Math.hypot(vx, vy), 1800);
+    const squeeze = (speed / 1800) * 0.28;
+    stretchX.set(1 + squeeze);
+    stretchY.set(1 - squeeze * 0.65);
+    if (speed > 20) {
+      angle.set((Math.atan2(vy, vx) * 180) / Math.PI);
+    }
+  });
 
   useEffect(() => {
-    const moveCursor = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const evaluate = () => {
+      setEnabled(finePointer.matches && !reducedMotion.matches);
     };
 
-    const handleMouseDown = () => setIsClicking(true);
-    const handleMouseUp = () => setIsClicking(false);
+    evaluate();
+    finePointer.addEventListener('change', evaluate);
+    reducedMotion.addEventListener('change', evaluate);
+    return () => {
+      finePointer.removeEventListener('change', evaluate);
+      reducedMotion.removeEventListener('change', evaluate);
+    };
+  }, []);
 
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const clickable = target.closest('a, button, input, textarea, select, [role="button"], .cursor-pointer');
-      const customText = target.closest('[data-cursor-text]')?.getAttribute('data-cursor-text');
+  useEffect(() => {
+    if (!enabled) return;
 
-      if (customText) {
-        setCursorText(customText);
-        setCursorVariant("text");
-      } else if (clickable) {
-        setCursorText("");
-        setCursorVariant("hover");
+    const handleMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      if (!visible) setVisible(true);
+    };
+
+    const handleLeave = () => setVisible(false);
+    const handleEnter = () => setVisible(true);
+
+    const handleDown = (e: MouseEvent) => {
+      setIsPressed(true);
+      const id = ++dropId.current;
+      setInkDrops((prev) => [...prev.slice(-3), { id, x: e.clientX, y: e.clientY }]);
+      setTimeout(() => {
+        setInkDrops((prev) => prev.filter((d) => d.id !== id));
+      }, 450);
+    };
+
+    const handleUp = () => setIsPressed(false);
+
+    const handleOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      const viewEl = target.closest('[data-cursor-text]');
+      const interactiveEl = target.closest('a, button, [role="button"], select, summary');
+      const textInputEl = target.closest('input, textarea, [contenteditable="true"]');
+
+      if (viewEl) {
+        setLabel(viewEl.getAttribute('data-cursor-text') || 'View');
+        setVariant('view');
+      } else if (interactiveEl) {
+        setLabel('');
+        setVariant('link');
+      } else if (textInputEl) {
+        setLabel('');
+        setVariant('text');
       } else {
-        setCursorText("");
-        setCursorVariant("default");
+        setLabel('');
+        setVariant('default');
       }
     };
 
-    window.addEventListener("mousemove", moveCursor);
-    window.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
-    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    document.addEventListener('mouseleave', handleLeave);
+    document.addEventListener('mouseenter', handleEnter);
+    window.addEventListener('mousedown', handleDown);
+    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('mouseover', handleOver, { passive: true });
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
-      window.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("mouseup", handleMouseUp);
-      window.removeEventListener("mouseover", handleMouseOver);
+      window.removeEventListener('mousemove', handleMove);
+      document.removeEventListener('mouseleave', handleLeave);
+      document.removeEventListener('mouseenter', handleEnter);
+      window.removeEventListener('mousedown', handleDown);
+      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('mouseover', handleOver);
     };
-  }, [mouseX, mouseY]);
+  }, [enabled, mouseX, mouseY, visible]);
+
+  if (!enabled) return null;
 
   return (
     <>
       <style jsx global>{`
-        body, a, button, input, select, textarea {
-          cursor: none !important;
-        }
-        @media (hover: none) and (pointer: coarse) {
-          body, a, button, input, select, textarea { cursor: auto !important; }
-          .custom-cursor-layer { display: none !important; }
+        @media (hover: hover) and (pointer: fine) {
+          html, body, a, button, [role="button"], select {
+            cursor: none !important;
+          }
+          input, textarea, [contenteditable="true"] {
+            cursor: text !important;
+          }
         }
       `}</style>
-      
-      <div className="custom-cursor-layer pointer-events-none fixed inset-0 z-99999 overflow-hidden">
-        {/* Outer Follower Halo / Ring */}
+
+      <div
+        aria-hidden="true"
+        className="custom-cursor-layer pointer-events-none fixed inset-0 z-99999 overflow-hidden"
+        style={{ opacity: visible ? 1 : 0, transition: 'opacity 150ms ease' }}
+      >
+        {/* Calligraphic brush halo (stretches gently with motion) */}
         <motion.div
-          className="fixed top-0 left-0 rounded-full border border-sky-400/50 bg-sky-500/10 backdrop-blur-[1px] flex items-center justify-center pointer-events-none shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+          className="fixed top-0 left-0 flex items-center justify-center rounded-full pointer-events-none"
           style={{
-            x: ringX,
-            y: ringY,
-            translateX: "-50%",
-            translateY: "-50%",
+            x: haloX,
+            y: haloY,
+            translateX: '-50%',
+            translateY: '-50%',
+            rotate: angle,
+            scaleX: stretchX,
+            scaleY: stretchY,
           }}
           animate={{
-            scale: isClicking ? 0.75 : cursorVariant === "hover" ? 1.6 : cursorVariant === "text" ? 2.4 : 1,
-            borderColor: cursorVariant === "hover" ? "rgba(56, 189, 248, 0.8)" : cursorVariant === "text" ? "rgba(16, 185, 129, 0.8)" : "rgba(56, 189, 248, 0.4)",
-            backgroundColor: cursorVariant === "text" ? "rgba(16, 185, 129, 0.15)" : cursorVariant === "hover" ? "rgba(56, 189, 248, 0.15)" : "rgba(56, 189, 248, 0.05)",
-            width: 36,
-            height: 36,
+            width: variant === 'view' ? 76 : variant === 'link' ? 44 : variant === 'text' ? 24 : 34,
+            height: variant === 'view' ? 76 : variant === 'link' ? 44 : variant === 'text' ? 24 : 34,
+            backgroundColor:
+              variant === 'view'
+                ? 'var(--ink)'
+                : variant === 'link'
+                ? 'var(--accent-soft)'
+                : 'transparent',
+            borderWidth: variant === 'view' ? 0 : 1.5,
+            borderStyle: 'solid',
+            borderColor:
+              variant === 'link'
+                ? 'var(--accent)'
+                : variant === 'text'
+                ? 'var(--ink-3)'
+                : 'color-mix(in srgb, var(--ink) 38%, transparent)',
+            scale: isPressed ? 0.84 : 1,
           }}
-          transition={{ type: "spring", damping: 25, stiffness: 350 }}
+          transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
         >
           <AnimatePresence mode="wait">
-            {cursorText && (
+            {variant === 'view' && label && (
               <motion.span
-                initial={{ opacity: 0, scale: 0.6 }}
+                key={label}
+                initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.6 }}
-                className="text-[9px] font-mono font-bold tracking-wider text-emerald-300 uppercase px-1 select-none whitespace-nowrap"
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{ duration: 0.15 }}
+                className="font-display italic text-[15px] tracking-tight text-(--bg) select-none flex items-center gap-1"
               >
-                {cursorText}
+                <span>{label}</span>
+                <span className="font-body not-italic text-[11px]">↗</span>
               </motion.span>
             )}
           </AnimatePresence>
         </motion.div>
 
-        {/* Precision Center Dot */}
+        {/* Precision ink nib (rotates 45deg like a fountain pen tip) */}
         <motion.div
-          className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-sky-400 pointer-events-none shadow-[0_0_8px_#38bdf8]"
+          className="fixed top-0 left-0 pointer-events-none"
           style={{
-            x: dotX,
-            y: dotY,
-            translateX: "-50%",
-            translateY: "-50%",
+            x: nibX,
+            y: nibY,
+            translateX: '-50%',
+            translateY: '-50%',
           }}
           animate={{
-            scale: isClicking ? 1.5 : cursorVariant === "hover" ? 0.5 : 1,
-            backgroundColor: cursorVariant === "text" ? "#34d399" : "#38bdf8",
+            opacity: variant === 'view' || variant === 'text' ? 0 : 1,
+            width: variant === 'link' ? 5 : 6,
+            height: variant === 'link' ? 5 : 6,
+            rotate: variant === 'link' ? 45 : 0,
+            borderRadius: variant === 'link' ? '1px' : '999px',
+            backgroundColor: variant === 'link' ? 'var(--accent)' : 'var(--ink)',
+            scale: isPressed ? 1.5 : 1,
           }}
-          transition={{ type: "spring", damping: 30, stiffness: 600 }}
+          transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
         />
 
-        {/* Click Pulse Ripple Ring */}
+        {/* Ink-drop press ripple */}
         <AnimatePresence>
-          {isClicking && (
+          {inkDrops.map((drop) => (
             <motion.div
-              initial={{ opacity: 0.8, scale: 0.2 }}
-              animate={{ opacity: 0, scale: 2.2 }}
+              key={drop.id}
+              initial={{ opacity: 0.55, scale: 0.25 }}
+              animate={{ opacity: 0, scale: 2.1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="fixed top-0 left-0 w-10 h-10 rounded-full border-2 border-sky-400/80 pointer-events-none"
+              transition={{ duration: 0.42, ease: [0.2, 0.8, 0.2, 1] }}
+              className="fixed top-0 left-0 w-9 h-9 rounded-full border border-(--accent) pointer-events-none"
               style={{
-                x: mouseX,
-                y: mouseY,
-                translateX: "-50%",
-                translateY: "-50%",
+                x: drop.x,
+                y: drop.y,
+                translateX: '-50%',
+                translateY: '-50%',
               }}
             />
-          )}
+          ))}
         </AnimatePresence>
       </div>
     </>

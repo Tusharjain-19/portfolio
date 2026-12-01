@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0F6E62" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="#4FC1AE" stroke-opacity="0.35" stroke-width="1.5" />
+  {/* Editorial T */}
+  <path
+    d="M14 20H36M25 20V44"
+    stroke="#FAFAF7"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  {/* Interlocking J */}
+  <path
+    d="M44 20V37C44 41.9706 39.9706 46 35 46C31.9 46 29.2 44.4 27.6 42"
+    stroke="#FAFAF7"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  {/* Signature artist nib dot */}
+  <circle cx="48.5" cy="15.5" r="3" fill="#4FC1AE" />
+</svg>

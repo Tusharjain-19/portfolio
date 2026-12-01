@@ -1,85 +1,52 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { PORTFOLIO } from '@/data/portfolio';
-import { ArrowDown } from '@/components/Icons';
 
 export default function Hero() {
-  const bioWords = "Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder".split(" ");
-
   return (
-    <section className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center overflow-hidden pt-12 pb-8">
-      <div />
+    <section className="pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-(--border)">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-6">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-(--accent) mb-4">
+          CSBS · BMSCE Bengaluru · CGPA {PORTFOLIO.education.cgpa}
+        </p>
 
-      {/* Main Content */}
-      <div className="flex flex-col items-center w-full px-4 sm:px-8 md:px-16 max-w-5xl mx-auto relative z-20 text-center my-auto">
-        
-        {/* Bio Section */}
-        <div className="flex flex-col items-center gap-6 sm:gap-10 mb-10 w-full">
-            <motion.h1 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="text-5xl sm:text-6xl md:text-8xl font-bold font-body text-(--text-primary) tracking-tight"
-            >
-                Tushar Jain.
-            </motion.h1>
+        <h1 className="font-display text-[44px] sm:text-[72px] font-normal leading-[1.05] tracking-[-0.02em] text-(--ink) mb-5">
+          Tushar Jain
+        </h1>
 
-            <div className="flex flex-wrap justify-center gap-x-[0.35em] gap-y-[0.4em] max-w-3xl">
-                {bioWords.map((word, i) => (
-                    <motion.span 
-                        key={i} 
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 + (i * 0.015) }}
-                        className="text-xl sm:text-2xl md:text-3xl font-body font-normal text-(--text-secondary) leading-relaxed"
-                    >
-                        {word}
-                    </motion.span>
-                ))}
-            </div>
+        <p className="text-[16px] sm:text-[18px] font-medium text-(--ink) max-w-[68ch] mb-2">
+          Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder
+        </p>
+
+        <p className="text-[17px] sm:text-[20px] text-(--ink-2) leading-[1.6] max-w-[60ch] mb-8">
+          {PORTFOLIO.profile.tagline}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3 mb-6">
+          <Link
+            href="/work"
+            className="inline-flex items-center justify-center h-11 px-4 rounded-[8px] bg-(--accent) hover:bg-(--accent-hover) text-white dark:text-[#0E0F0E] text-[14px] font-medium transition-colors"
+          >
+            View work
+          </Link>
+
+          <a
+            href={PORTFOLIO.profile.resumeLink}
+            download="Tushar_Jain_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center h-11 px-4 rounded-[8px] border border-(--border) hover:border-(--accent) text-(--ink) text-[14px] font-medium transition-colors"
+          >
+            Download resume
+          </a>
         </div>
 
-        {/* Action Links */}
-        <div className="w-full flex flex-col sm:flex-row justify-center items-center gap-12 sm:gap-24 pt-6">
-            <motion.a 
-                href={`mailto:${PORTFOLIO.profile.socials.email}`} 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
-                className="group flex flex-col items-center gap-3 hover:opacity-70 transition-opacity"
-            >
-                <span className="text-xs font-mono text-(--text-muted) tracking-widest uppercase">Contact</span>
-                <span className="text-lg sm:text-xl font-medium font-body text-(--text-primary) underline decoration-(--border-color) underline-offset-8">Email Me</span>
-            </motion.a>
-            
-            <motion.a 
-                href={PORTFOLIO.profile.socials.linkedin} 
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.9 }}
-                className="group flex flex-col items-center gap-3 hover:opacity-70 transition-opacity"
-            >
-                <span className="text-xs font-mono text-(--text-muted) tracking-widest uppercase">Connect</span>
-                <span className="text-lg sm:text-xl font-medium font-body text-(--text-primary) underline decoration-(--border-color) underline-offset-8">LinkedIn</span>
-            </motion.a>
-        </div>
-
+        <p className="text-[14px] font-medium text-(--ink-3)">
+          {PORTFOLIO.profile.availability}
+        </p>
       </div>
-
-      {/* Subtle Scroll Down Prompt at Bottom of Viewport */}
-      <motion.div 
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 5 }}
-        transition={{ duration: 1.2, delay: 1, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-        className="flex flex-col items-center gap-2 text-(--text-muted) pt-6"
-      >
-        <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">Scroll Down</span>
-        <ArrowDown className="w-4 h-4 opacity-60" />
-      </motion.div>
     </section>
   );
 }
