@@ -121,7 +121,7 @@ d:/potfolio/
 │   │   ├── projects/          # Project screenshots & architecture diagrams
 │   │   ├── credentials/       # Hackathon certificates & issuer logos
 │   │   └── research/          # Research figures
-│   ├── media/                 # Product walkthrough videos (billing-pos-demo.mp4)
+│   ├── media/                 # Product walkthrough videos (billing-pos-demo.mp4, split-payment-demo.mp4)
 │   ├── certificates/          # Certificate PDFs (InnoByte, HackmatriX)
 │   ├── papers/                # Research & project report PDFs
 │   ├── Tushar_Jain_Resume.pdf # Canonical resume PDF

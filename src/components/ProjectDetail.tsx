@@ -135,8 +135,11 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                 <video
                   src={project.videoUrl}
                   controls
+                  autoPlay={Boolean(project.videoAutoPlay)}
+                  muted={Boolean(project.videoAutoPlay)}
+                  loop={Boolean(project.videoAutoPlay)}
                   playsInline
-                  preload="metadata"
+                  preload={project.videoAutoPlay ? "auto" : "metadata"}
                   poster={project.imageUrl}
                   className="w-full aspect-video max-h-[480px] object-contain mx-auto"
                 >
@@ -144,13 +147,13 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                 </video>
               </div>
               <p className="text-[13px] text-(--ink-3) px-1">
-                Billing Pro POS walkthrough: order punching, dynamic UPI QR, and thermal print preview.
+                {project.videoCaption || `${project.title} walkthrough demo.`}
               </p>
             </div>
           )}
 
           {project.imageUrl && (
-            <div className="glass-panel rounded-[12px] p-3 sm:p-4">
+            <div className="bg-(--surface) border border-(--border) rounded-[12px] p-3 sm:p-4">
               <div className="relative w-full aspect-16/10 rounded-[8px] overflow-hidden border border-(--border) bg-(--surface-2)">
                 <Image
                   src={project.detailImageUrl || project.imageUrl}

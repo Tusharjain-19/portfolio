@@ -40,6 +40,8 @@ export interface ProductProject {
   imageUrl?: string;
   detailImageUrl?: string;
   videoUrl?: string;
+  videoAutoPlay?: boolean;
+  videoCaption?: string;
   proofLinks?: {
     github?: string;
     demo?: string;
