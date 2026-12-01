@@ -20,6 +20,69 @@ export default function Home() {
 
       <div className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl mx-auto space-y-16 sm:space-y-24 pb-12 sm:pb-16">
         
+        {/* EXPERIENCE SECTION */}
+        <section id="experience" className="scroll-mt-32">
+          <ScrollReveal className="text-center mb-10 sm:mb-16">
+            <div className="w-16 h-1 bg-(--accent) mx-auto mb-6 opacity-80" />
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold font-heading mb-4 tracking-tight text-(--text-primary)">
+              Experience
+            </h2>
+            <p className="text-xl sm:text-2xl text-(--text-secondary) font-light max-w-2xl mx-auto">
+              Leadership, product engineering, and internship experience.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 relative z-10">
+            {PORTFOLIO.experience.map((exp, idx) => (
+              <ScrollReveal key={exp.id} className="group h-full">
+                <div className="flex flex-col h-full p-6 sm:p-10 bg-(--bg-secondary)/40 border border-(--border-color) hover:border-(--accent) rounded-2xl transition-all duration-500 hover:shadow-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-4 opacity-5 font-mono text-7xl font-black select-none pointer-events-none">
+                    0{idx + 1}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <span className="inline-block px-3 py-1 bg-(--bg-tertiary) border border-(--border-color) rounded-full text-[10px] font-mono uppercase tracking-widest text-(--text-muted)">
+                      {exp.period}
+                    </span>
+                    <span className="inline-block px-3 py-1 bg-(--bg-tertiary) border border-(--border-color) rounded-full text-[10px] font-mono uppercase tracking-widest text-(--text-muted)">
+                      {exp.location}
+                    </span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-(--text-primary) mb-1 group-hover:text-(--accent) transition-colors">
+                    {exp.role}
+                  </h3>
+                  <h4 className="text-sm font-mono text-(--accent) uppercase tracking-wider mb-6">
+                    {exp.company}
+                  </h4>
+                  <ul className="space-y-3 text-sm sm:text-base text-(--text-secondary) font-light leading-relaxed mb-8 grow list-disc pl-5">
+                    {exp.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx}>{bullet}</li>
+                    ))}
+                  </ul>
+                  {exp.isExternal ? (
+                    <a
+                      href={exp.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-auto text-(--accent) font-medium font-mono uppercase tracking-widest text-xs hover:tracking-[0.2em] transition-all duration-300 w-fit"
+                    >
+                      <span>{exp.linkLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={exp.link}
+                      className="inline-flex items-center gap-2 mt-auto text-(--accent) font-medium font-mono uppercase tracking-widest text-xs hover:tracking-[0.2em] transition-all duration-300 w-fit"
+                    >
+                      <span>{exp.linkLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
         {/* PROJECTS SECTION */}
         <section id="projects" className="scroll-mt-32">
            <ScrollReveal className="text-center mb-16 sm:mb-24">
@@ -207,7 +270,7 @@ export default function Home() {
                  </p>
              </ScrollReveal>
 
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
                  {PORTFOLIO.certifications.map((cert, idx) => (
                      <ScrollReveal key={idx}>
                          <div className="flex flex-col h-full p-6 bg-(--bg-secondary)/40 border border-(--border-color) hover:border-(--accent) rounded-2xl transition-all duration-500 hover:shadow-xl relative overflow-hidden">
@@ -223,9 +286,6 @@ export default function Home() {
                                      ) : cert.issuer === 'InnoByte Services' ? (
                                          /* eslint-disable-next-line @next/next/no-img-element */
                                          <img src="/innobyte_logo.png" alt="InnoByte Services Logo" className="w-8 h-8 rounded-full object-contain bg-white p-0.5 shrink-0" />
-                                     ) : cert.issuer === '3Skill Training' ? (
-                                         /* eslint-disable-next-line @next/next/no-img-element */
-                                         <img src="/3skill_logo.png" alt="3Skill Logo" className="w-8 h-8 rounded-full object-contain bg-white p-0.5 shrink-0" />
                                      ) : (
                                          <div className="w-8 h-8 rounded-full bg-(--accent) text-(--bg-primary) flex items-center justify-center font-bold text-xs shrink-0">
                                              {cert.issuer.charAt(0)}

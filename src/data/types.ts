@@ -11,6 +11,7 @@ export interface ProductProject {
   hardestTechnicalChallenge: string; // The "meat" of the engineering work
   learnings: string[]; // Bullet points
   techStack: string[];
+  metric?: string;
   imageUrl?: string;
   detailImageUrl?: string;
   videoUrl?: string;
@@ -27,6 +28,7 @@ export interface ResearchProject {
   slug: string;
   title: string;
   researchType: string; // e.g., "Conceptual Systems Design"
+  authorRole?: string;
   problemContext: string;
   systemArchitectureSummary: string;
   coreTechnicalAreas: string[];
@@ -54,6 +56,18 @@ export interface Hackathon {
   certificateUrl?: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  bullets: string[];
+  link: string;
+  linkLabel: string;
+  isExternal?: boolean;
+}
+
 export interface PortfolioData {
   profile: {
     name: string;
@@ -73,6 +87,7 @@ export interface PortfolioData {
     year: string;
     graduation: string;
   };
+  experience: ExperienceItem[];
   research: ResearchProject[];
   projects: ProductProject[];
   skills: string[];

@@ -128,7 +128,7 @@ export default function CredentialsPage() {
                  </h2>
              </ScrollReveal>
 
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                  {PORTFOLIO.certifications.map((cert, idx) => (
                      <ScrollReveal key={idx}>
                           <div className="flex flex-col h-full p-6 bg-(--bg-secondary)/40 border border-(--border-color) hover:border-(--accent) rounded-2xl transition-all duration-500 hover:shadow-xl relative overflow-hidden">
@@ -144,9 +144,6 @@ export default function CredentialsPage() {
                                       ) : cert.issuer === 'InnoByte Services' ? (
                                           /* eslint-disable-next-line @next/next/no-img-element */
                                           <img src="/innobyte_logo.png" alt="InnoByte Services Logo" className="w-8 h-8 rounded-full object-contain bg-white p-0.5 shrink-0" />
-                                      ) : cert.issuer === '3Skill Training' ? (
-                                          /* eslint-disable-next-line @next/next/no-img-element */
-                                          <img src="/3skill_logo.png" alt="3Skill Logo" className="w-8 h-8 rounded-full object-contain bg-white p-0.5 shrink-0" />
                                       ) : (
                                           <div className="w-8 h-8 rounded-full bg-(--accent) text-(--bg-primary) flex items-center justify-center font-bold text-xs shrink-0">
                                               {cert.issuer.charAt(0)}

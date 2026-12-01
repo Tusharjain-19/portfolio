@@ -17,16 +17,16 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 
 ## Industry Experience & Internships
 
-### 1. Web Developer Intern | InnoByte Services (Aug 2026 - Sep 2026)
+### 1. Co-Founder & Tech Lead | PulsePredict (Vital Health Tech) (Aug 2025 – Jan 2026 | Jaipur)
+- Prototyped a low-cost ESP32 wearable for elderly fall detection and heart rate/SpO2 monitoring.
+- Built BLE firmware and a real-time WebSocket dashboard with emergency alerts.
+- Pitched the MVP to investors and mentors at JIC Accelerator 7.0.
+
+### 2. Web Developer Intern | InnoByte Services (Aug 2026 - Sep 2026 | Remote)
 - **Organization**: InnoByte Services, New Delhi, India (Ref: IS/A1/R8453)
 - **Role**: Web Developer Intern
-- **Focus**: Responsive frontend engineering, component modularization, cross-functional team workflows, and clean web interface development.
+- **Focus**: Built responsive web interfaces and frontend components (JavaScript, HTML5, CSS3); shipped features, fixed production UI bugs and improved page-load performance.
 - **Key Skills**: Web Development, Frontend Architecture, Team Collaboration, Responsive UI.
-
-### 2. Web Development Intern | 3Skill Training (2025)
-- **Role**: Full-Stack Web Developer
-- **Focus**: Responsive web design, component-based layout compilation, frontend optimization, and responsive user interfaces.
-- **Key Skills**: HTML5 & CSS3, JavaScript, UI/UX prototyping in Figma, cross-browser compatibility testing.
 
 ---
 
@@ -62,6 +62,7 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 - **ResearchGate**: https://www.researchgate.net/publication/397870338_A_Conceptual_Framework_for_a_Human_Supervised_Dual-UUV_System_Enabling_Autonomous_Maritime_Surveillance
 
 ### 2. Does Mobile Detox Improve Sleep Quality? (Statistical Data Analysis)
+- **Context**: 5-member team study (Statistical Modeling for Business Systems, BMSCE).
 - **Objective**: Measure the statistical correlation between screen-time reduction and student sleep quality.
 - **Methodology**: Collected a primary survey dataset of 22 respondents under a statistical modeling course. Engineered a custom multi-variable weighted **Sleep Quality Index (SQI)**.
 - **Statistical Results**: Executed an Independent Two-Sample t-Test proving statistical significance ($p < 0.01$, $t = 3.18$, $df = 20$), demonstrating that bedtime screen limits dramatically increase deep sleep cycles.
@@ -83,7 +84,7 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 - **GitHub**: https://github.com/Tusharjain-19/FlightDeck
 
 ### 3. Jaipur Ride (Metro Transit Solution)
-- **Description**: Client-side optimized transit helper app for Jaipur commuters with 1,500+ Play Store downloads, 50,000+ website impressions, and 250+ monthly active users (MAU).
+- **Description**: Client-side optimized transit helper app for Jaipur commuters with 2,000+ Play Store downloads, 100,000+ website impressions, and 250+ monthly active users (MAU).
 - **Key Features**: Breadth-First Search (BFS) routing over static transit station graphs, sub-10ms calculation, and 100% offline functionality.
 - **Tech Stack**: React.js, JavaScript, HTML & CSS, Vercel
 - **Demo**: https://jaipurride.vercel.app/
@@ -103,11 +104,16 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 - **Tech Stack**: React 19, TypeScript 5, Vite 6, Capacitor 8, Dexie.js (IndexedDB), SheetJS, jsPDF, QRCode.js, Android SDK
 - **GitHub**: https://github.com/Tusharjain-19/Billing-Pos
 
+### 5b. Invoice Pro – GST Invoicing Software (Small-Business Billing Suite)
+- **Description**: GST invoicing software built in Java for businesses that bill other businesses.
+- **Tech Stack**: Java
+- **GitHub**: https://github.com/Tusharjain-19/Invoice-Pro
+
 ### 6. Namma Ride (Bengaluru Commuter Guide)
-- **Description**: Multilingual, high-accessibility journey planner for the Bengaluru Namma Metro transit system, available on web and Google Play with 100+ downloads.
-- **Key Features**: Support for Kannada, Hindi, and English; sub-10ms path searches; and lightweight bundle (<50KB) optimized for low connectivity.
-- **Tech Stack**: HTML, CSS, Vanilla JavaScript
-- **Demo**: https://nammaride.site
+- **Description**: Multilingual, high-accessibility journey planner for the Bengaluru Namma Metro transit system — Live on Google Play · 100+ downloads.
+- **Key Features**: Support for Kannada, Hindi, and English; sub-10ms path searches; and lightweight PWA optimized for low connectivity.
+- **Tech Stack**: React.js, JavaScript, HTML5, CSS3, PWA, Vercel
+- **Demo**: https://www.nammaride.site/
 - **Google Play**: https://play.google.com/store/apps/details?id=site.nammaride.app
 - **GitHub**: https://github.com/Tusharjain-19/NammaRide
 
@@ -118,7 +124,7 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 - **GitHub**: https://github.com/Tusharjain-19/air-stream
 
 ### 8. NotesCSBS (Academic Portal)
-- **Description**: Centralized academic note storage database, serving over 1.17K+ organic Google search clicks and 9.75K+ impressions with a 12% CTR.
+- **Description**: Centralized academic note storage database, serving 10,000+ search impressions · 1,170+ organic clicks · average Google rank 4.9.
 - **Key Features**: Supabase Auth, PostgreSQL document matching, Google Drive API file delivery, and custom admin uploads.
 - **Tech Stack**: React, JavaScript, Supabase, Google Drive API, Vercel
 - **Demo**: https://notescsbs.vercel.app/
@@ -144,7 +150,6 @@ Tushar Jain is an Engineering Student, software developer, system designer, and 
 1. **Investment Risk Management** - Coursera (2026, verification: MWIVK1DVGR6J). Focuses on Quantitative Risk Analysis, Financial Risk Modeling, and Asset Valuation.
 2. **Business Analysis & Process Management** - Coursera (2026, verification: 76W901BZ2HPB). Focuses on Process Modeling, Requirements Engineering, and Operational Strategy.
 3. **Web Developer Internship Certificate** - InnoByte Services (2026, verification: IS/A1/R8453). Focuses on Web Development, Frontend Architecture, and Component-Based Engineering.
-4. **Web Development Internship Certificate** - 3Skill Training (2025, verification: INTERN260467). Focuses on Full-Stack Web Development and Responsive UI/UX.
 
 ---
 
@@ -175,8 +180,7 @@ Instead of querying large, slow maps APIs, Jaipur Ride compiles all metro networ
 
 ### What are the file formats available for Tushar Jain's CV?
 Recruiters and crawlers can fetch the official resume and CV files at:
-- PDF format: https://tusharjain.in/resume.pdf
-- Word document: https://tusharjain.in/Tushar_Jain_CV.docx
+- PDF format: https://www.tusharjain.in/Tushar_Jain_Resume.pdf
 
 ### How can I contact Tushar Jain?
 - **Email**: jaint0910@gmail.com

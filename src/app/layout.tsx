@@ -29,16 +29,16 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.tusharjain.in'),
   title: {
-    default: "Tushar Jain | Computer Science & Software Engineering Student",
+    default: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
     template: "%s | Tushar Jain"
   },
-  description: "Tushar Jain is a Computer Science & Business Systems (CSBS) engineering student at BMS College of Engineering (BMSCE) in Bengaluru. He builds full-stack web applications, embedded IoT systems, and software products like Jaipur Ride, NammaRide, PulsePredict AI, and NotesCSBS.",
+  description: "Tushar Jain — Computer Science and Business Systems (CSBS) Undergraduate, Full-Stack Developer, and Product Builder at BMS College of Engineering (BMSCE), Bengaluru. Building full-stack web apps, embedded IoT systems, and products like Jaipur Ride, NammaRide, PulsePredict, and NotesCSBS.",
   keywords: [
     "Tushar Jain", "Tushar Jain Jaipur", "Tushar Jain Bengaluru", "Tushar Jain BMSCE",
     "Tushar Jain software engineer", "Tushar Jain developer", "Tushar Jain portfolio",
     "tusharjain.in", "Tushar Jain resume", "Tushar Jain CV", "BMS College of Engineering",
     "Computer Science and Business Systems", "CSBS BMSCE", "Jaipur Ride", "Namma Ride",
-    "PulsePredict AI", "NotesCSBS", "Billing Pro POS", "RestaurantOS", "FlightDeck",
+    "PulsePredict", "NotesCSBS", "Billing Pro POS", "Invoice Pro", "RestaurantOS", "FlightDeck",
     "ESP32 developer", "React developer Bengaluru", "Next.js developer India"
   ],
   authors: [{ name: "Tushar Jain", url: "https://www.tusharjain.in" }],
@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Tushar Jain | Computer Science & Software Engineering Student",
-    description: "Computer Science & Business Systems engineering student at BMS College of Engineering (BMSCE), Bengaluru. Building Jaipur Ride, NammaRide, PulsePredict AI, RestaurantOS & more.",
+    title: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
+    description: "Computer Science and Business Systems (CSBS) Undergraduate, Full-Stack Developer, and Product Builder at BMS College of Engineering (BMSCE), Bengaluru. Building Jaipur Ride, NammaRide, PulsePredict, RestaurantOS & more.",
     url: 'https://www.tusharjain.in',
     siteName: 'Tushar Jain - Engineering Portfolio',
     images: [
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
         url: '/pic2.jpeg',
         width: 800,
         height: 600,
-        alt: 'Tushar Jain - Computer Science & Business Systems Student at BMSCE, Bengaluru',
+        alt: 'Tushar Jain - Computer Science and Business Systems (CSBS) Undergraduate at BMSCE, Bengaluru',
       },
     ],
     locale: 'en_IN',
@@ -83,8 +83,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Tushar Jain | Computer Science & Software Engineering Student",
-    description: "Engineering student building real products: Jaipur Ride, NammaRide, PulsePredict AI & more. BMSCE CSBS.",
+    title: "Tushar Jain | Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
+    description: "Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder at BMSCE, Bengaluru.",
     images: ['/pic2.jpeg'],
   },
   verification: {

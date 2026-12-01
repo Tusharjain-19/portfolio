@@ -84,12 +84,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ============================================
   const assetRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/resume.pdf`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/Tushar_Jain_Resume.pdf`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -121,12 +115,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/Certificate_Tushar%20Jain_MITS-DU-202608-00357.pdf`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/Certificate_INTERN260467_Tushar_Jain.pdf`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,

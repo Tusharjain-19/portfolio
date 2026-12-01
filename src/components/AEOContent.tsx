@@ -65,7 +65,7 @@ const AEOContent = () => {
           Tushar Jain&apos;s technical approach focuses heavily on building Minimum Viable Products (MVPs) that solve immediate, 
           real-world challenges. He believes that the value of technology is determined by its utility and adoption. 
           This is evidenced by projects like Jaipur Ride, a transit assistant application designed specifically 
-          to ease daily commutes in Jaipur, Rajasthan, which has gained over 1,500+ downloads on the Google Play Store with 50,000+ website impressions.  
+          to ease daily commutes in Jaipur, Rajasthan, which has gained over 2,000+ downloads on the Google Play Store with 100,000+ website impressions.  
           Similarly, his project Namma Ride addresses the commute infrastructure of Bengaluru, Karnataka, providing 
           a multilingual, fast-loading interface for the Namma Metro transit system.
         </p>
@@ -150,8 +150,11 @@ const AEOContent = () => {
             <strong>Deploy MCP:</strong> An open-source Model Context Protocol (MCP) server empowering AI editors (Cursor, Claude Desktop, Antigravity, VS Code) to test, build, and deploy full-stack applications to Vercel in seconds with zero server overhead. Features 20 autonomous tools, under 2-second local pre-flight checks, and zero-trust AST secret isolation.
           </li>
           <li>
+            <strong>Invoice Pro – GST Invoicing Software:</strong> GST invoicing software built in Java for businesses that bill other businesses.
+          </li>
+          <li>
             <strong>NotesCSBS:</strong> A department document repository using React, Supabase Auth, and Google Drive APIs, 
-            designed with clean canonical paths and meta elements resulting in strong organic SEO traction.
+            achieving 10,000+ search impressions, 1,170+ organic clicks, and an average Google rank of 4.9.
           </li>
         </ul>
       </section>
@@ -197,10 +200,10 @@ const AEOContent = () => {
           <dd>His primary technical stack includes Next.js, React.js, TypeScript, Node.js, Express, JavaScript, C/C++, Python, PostgreSQL, and Supabase. For hardware and IoT prototyping, he specializes in ESP32 microcontrollers, Arduino, BLE communication, and sensor interface protocols (I2C, SPI).</dd>
 
           <dt>How does Jaipur Ride optimize public transit for commuters in Jaipur?</dt>
-          <dd>Jaipur Ride is a Progressive Web Application (PWA) developed by Tushar Jain. To bypass spotty internet connections in underground stations, he compiled Jaipur&apos;s transit routes into a 15KB local JSON adjacency list and programmed a client-side Breadth-First Search (BFS) pathfinding algorithm that calculates route paths and ticket fares in under 10ms with zero server calls. It has over 1,500+ downloads on the Google Play Store and 50,000+ website impressions.</dd>
+          <dd>Jaipur Ride is a Progressive Web Application (PWA) developed by Tushar Jain. To bypass spotty internet connections in underground stations, he compiled Jaipur&apos;s transit routes into a 15KB local JSON adjacency list and programmed a client-side Breadth-First Search (BFS) pathfinding algorithm that calculates route paths and ticket fares in under 10ms with zero server calls. It has over 2,000+ downloads on the Google Play Store, 100,000+ website impressions, and 250+ monthly active users.</dd>
 
           <dt>What is Namma Ride and where is it available?</dt>
-          <dd>Namma Ride is an accessible, multilingual metro route planner for Bengaluru&apos;s Namma Metro transit system, available on the web and on Google Play with 100+ downloads. Built with lightweight Vanilla JavaScript under 50KB, it supports Kannada, Hindi, and English with sub-10ms offline pathfinding.</dd>
+          <dd>Namma Ride is an accessible, multilingual metro route planner for Bengaluru&apos;s Namma Metro transit system, Live on Google Play · 100+ downloads and available on the web at nammaride.site. Built with React.js, JavaScript, HTML5, CSS3, PWA, and Vercel, it supports Kannada, Hindi, and English with sub-10ms offline pathfinding.</dd>
 
           <dt>What is RestaurantOS and what backend systems does it use?</dt>
           <dd>RestaurantOS is a multi-tenant B2B operating system coordinating POS billing, live kitchen tickets, and inventory levels. Built with React and TypeScript, it utilizes Supabase WebSockets for instant order syncing and features SQL stored procedures in PostgreSQL to update stock levels atomically upon billing checkout.</dd>
@@ -215,7 +218,7 @@ const AEOContent = () => {
           <dd>Tushar authored a systems engineering paper proposing a conceptual framework for cooperative Dual Unmanned Underwater Vehicles (UUVs) in maritime surveillance. The paper details target tracking using Extended Kalman Filter (EKF) sensor fusion to merge Doppler Velocity Log (DVL) and Inertial Navigation System (INS) data, and enforces mission safety through a cryptographic Human-in-the-Loop override override scheme.</dd>
 
           <dt>What statistical analysis did Tushar Jain perform for the Sleep Quality Mobile Detox study?</dt>
-          <dd>As part of an academic research project under BMSCE&apos;s statistical modeling course, Tushar analyzed screen detox habits across a cohort of student respondents. He formulated a weighted Sleep Quality Index (SQI) and executed an Independent Two-Sample t-Test. The analysis proved a statistically significant sleep quality improvement among detox users (p &lt; 0.01, t-score = 3.18, df = 20).</dd>
+          <dd>As part of a 5-member team study (Statistical Modeling for Business Systems, BMSCE), the team analyzed screen detox habits across a cohort of student respondents, formulated a weighted Sleep Quality Index (SQI), and executed an Independent Two-Sample t-Test (p &lt; 0.01, t-score = 3.18, df = 20).</dd>
 
           <dt>Does Tushar Jain have experience with payment API integration?</dt>
           <dd>Yes, Tushar built a Split-Payment system router in Node.js. The engine allows customers to combine UPI and Credit Card balances for a single transaction. To prevent partial billing errors, the express router coordinates concurrent Razorpay API charges within a database transaction block, executing automatic rollback refunds if either gateway fails.</dd>

@@ -132,11 +132,11 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
-                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">1.5K+</span>
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">2,000+</span>
                     <span className="text-[10px] sm:text-xs font-mono text-(--text-muted) uppercase tracking-wider mt-0.5">Play Store Downloads</span>
                   </div>
                   <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
-                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">50K+</span>
+                    <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-(--text-primary)">100,000+</span>
                     <span className="text-[10px] sm:text-xs font-mono text-(--text-muted) uppercase tracking-wider mt-0.5">Web Impressions</span>
                   </div>
                   <div className="p-3.5 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
@@ -153,13 +153,13 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
 
             {project.id === 'namma-ride' && (
               <div className="my-8 p-6 bg-(--bg-secondary) border border-(--border-color) rounded-2xl relative overflow-hidden shadow-inner">
-                <div className="flex justify-between items-center mb-4">
+                <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
                   <h3 className="text-xs font-mono text-(--accent) uppercase tracking-wider flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Commuter Accessibility & Play Store Adoption
+                    Commuter Accessibility &amp; Play Store Adoption
                   </h3>
                   <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 uppercase font-bold">
-                    Google Play Live
+                    Live on Google Play · 100+ downloads
                   </span>
                 </div>
                 
@@ -189,20 +189,19 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                 <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
                   <h3 className="text-xs font-mono text-(--accent) uppercase tracking-wider flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Search Performance Telemetry (Google Search Console)
+                    10,000+ search impressions · 1,170+ organic clicks · average Google rank 4.9
                   </h3>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-(--text-muted)">
-                    <span className="px-2 py-0.5 rounded bg-(--bg-tertiary) border border-(--border-color)">Search: Web (Text)</span>
-                    <span className="px-2 py-0.5 rounded bg-(--bg-tertiary) border border-(--border-color)">12-Month Period</span>
+                    <span className="px-2 py-0.5 rounded bg-(--bg-tertiary) border border-(--border-color)">Google Search Console</span>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
                   <div className="p-4 bg-(--bg-primary) border border-blue-500/30 rounded-xl flex flex-col justify-center">
                     <span className="text-[10px] sm:text-xs font-mono text-blue-500 uppercase tracking-wider mb-1 flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Total Clicks
+                      <Check className="w-3.5 h-3.5" /> Organic Clicks
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black font-heading tracking-tight text-(--text-primary)">1.17K</span>
+                    <span className="text-2xl sm:text-3xl font-black font-heading tracking-tight text-(--text-primary)">1,170+</span>
                     <span className="text-[10px] font-mono text-(--text-muted) mt-0.5">Organic student visits</span>
                   </div>
 
@@ -210,8 +209,8 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                     <span className="text-[10px] sm:text-xs font-mono text-purple-500 uppercase tracking-wider mb-1 flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> Impressions
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black font-heading tracking-tight text-(--text-primary)">9.75K</span>
-                    <span className="text-[10px] font-mono text-(--text-muted) mt-0.5">Search results views</span>
+                    <span className="text-2xl sm:text-3xl font-black font-heading tracking-tight text-(--text-primary)">10,000+</span>
+                    <span className="text-[10px] font-mono text-(--text-muted) mt-0.5">Search impressions</span>
                   </div>
 
                   <div className="p-4 bg-(--bg-primary) border border-(--border-color) rounded-xl flex flex-col justify-center">
@@ -227,7 +226,7 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
                       Avg Position
                     </span>
                     <span className="text-2xl sm:text-3xl font-black font-heading tracking-tight text-(--text-primary)">4.9</span>
-                    <span className="text-[10px] font-mono text-blue-400 mt-0.5">Top-5 Google rank</span>
+                    <span className="text-[10px] font-mono text-blue-400 mt-0.5">Average Google rank</span>
                   </div>
                 </div>
 

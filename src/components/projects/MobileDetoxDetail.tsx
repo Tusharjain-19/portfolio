@@ -58,7 +58,7 @@ export default function MobileDetoxDetail() {
           
           <div className="mb-4 inline-block px-3 py-1 bg-(--bg-secondary) border border-(--border-color) rounded-full">
             <span className="text-[10px] font-mono uppercase tracking-widest text-(--text-muted) font-semibold">
-              Statistical Data Analysis • Research Project • Data Science
+              5-member team study (Statistical Modeling for Business Systems, BMSCE)
             </span>
           </div>
 
@@ -66,7 +66,7 @@ export default function MobileDetoxDetail() {
             Does Mobile Detox Improve Sleep Quality?
           </h1>
           <p className="text-base sm:text-xl text-(--text-secondary) font-light leading-relaxed max-w-2xl">
-            A research-driven statistical analysis based on primary survey data exploring how mobile detox habits influence sleep quality using primary survey data, custom index construction, descriptive statistics, and hypothesis testing.
+            A 5-member team study (Statistical Modeling for Business Systems, BMSCE) based on primary survey data exploring how mobile detox habits influence sleep quality using custom index construction, descriptive statistics, and hypothesis testing.
           </p>
           
           <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-10">
@@ -100,8 +100,8 @@ export default function MobileDetoxDetail() {
             <span className="text-xs font-mono text-(--text-muted) uppercase tracking-widest block">Project Background</span>
             <h3 className="text-xl font-bold text-(--text-primary) tracking-tight">Academic Overview</h3>
             <p className="text-sm text-(--text-secondary) font-light leading-relaxed">
-              This project was completed as part of the <span className="text-(--text-primary) font-medium">Statistical Modeling for Business Systems</span> course at <span className="text-(--text-primary) font-medium">BMS College of Engineering</span>. 
-              The study collected and analyzed primary survey responses to determine whether practicing mobile detox before sleep leads to measurably better sleep quality.
+              This project was completed as a <span className="text-(--text-primary) font-medium">5-member team study (Statistical Modeling for Business Systems, BMSCE)</span> at <span className="text-(--text-primary) font-medium">BMS College of Engineering</span>. 
+              The team collected and analyzed primary survey responses to determine whether practicing mobile detox before sleep leads to measurably better sleep quality.
             </p>
           </div>
 

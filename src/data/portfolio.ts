@@ -3,7 +3,7 @@ import { PortfolioData } from './types';
 export const PORTFOLIO: PortfolioData = {
   profile: {
     name: "Tushar Jain",
-    role: "Computer Science & Business Systems Student",
+    role: "Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder",
     bio: "I am a Computer Science & Business Systems (CSBS) engineering student at BMS College of Engineering (BMSCE) in Bengaluru, Karnataka. Originally from Jaipur, Rajasthan, I build full-stack web applications, embedded systems, and autonomous prototypes.",
     socials: {
       email: "jaint0910@gmail.com",
@@ -11,7 +11,7 @@ export const PORTFOLIO: PortfolioData = {
       github: "https://github.com/Tusharjain-19",
       twitter: "https://x.com/TusharJain0012",
     },
-    resumeLink: "/resume.pdf",
+    resumeLink: "/Tushar_Jain_Resume.pdf",
   },
   education: {
     degree: "B.E. Computer Science & Business Systems (CSBS)",
@@ -22,6 +22,7 @@ export const PORTFOLIO: PortfolioData = {
   skills: [
     "JavaScript",
     "TypeScript",
+    "Java",
     "C/C++",
     "Python",
     "SQL",
@@ -50,7 +51,7 @@ export const PORTFOLIO: PortfolioData = {
     "Figma",
   ],
   skillsGrouped: {
-    "Languages": ["JavaScript", "TypeScript", "C/C++", "Python", "SQL", "HTML", "CSS"],
+    "Languages": ["JavaScript", "TypeScript", "Java", "C/C++", "Python", "SQL", "HTML", "CSS"],
     "Frameworks": ["React", "Next.js", "Vite", "Capacitor", "Node.js", "Express", "Tailwind CSS"],
     "Backend & Databases": ["Dexie.js (IndexedDB)", "Supabase (PostgreSQL)", "Firebase", "MySQL", "REST APIs", "Razorpay API", "Google Sheets API"],
     "Embedded & IoT": ["ESP32", "Arduino", "MPU6050", "MAX30102", "BLE", "I2C/SPI/UART"],
@@ -77,13 +78,37 @@ export const PORTFOLIO: PortfolioData = {
       verifyUrl: "/Tushar Jain_internship_ InnoByte Services.pdf",
       verifyCode: "IS/A1/R8453",
       skillsGained: ["Web Development", "Frontend Engineering", "Production Workflows", "Team Collaboration"]
+    }
+  ],
+  experience: [
+    {
+      id: "pulsepredict-cofounder",
+      role: "Co-Founder & Tech Lead",
+      company: "PulsePredict (Vital Health Tech)",
+      period: "Aug 2025 – Jan 2026",
+      location: "Jaipur",
+      bullets: [
+        "Prototyped a low-cost ESP32 wearable for elderly fall detection and heart rate/SpO2 monitoring.",
+        "Built BLE firmware and a real-time WebSocket dashboard with emergency alerts.",
+        "Pitched the MVP to investors and mentors at JIC Accelerator 7.0."
+      ],
+      link: "/work/vital-health-tech",
+      linkLabel: "Explore PulsePredict Case Study",
+      isExternal: false
     },
     {
-      title: "Web Development Internship Certificate",
-      issuer: "3Skill Training",
-      verifyUrl: "/Certificate_INTERN260467_Tushar_Jain.pdf",
-      verifyCode: "2025",
-      skillsGained: ["Full-Stack Web Development", "HTML5 & CSS3", "Responsive UI/UX design"]
+      id: "innobyte-intern",
+      role: "Web Developer Intern",
+      company: "InnoByte Services",
+      period: "Aug 2026 – Sep 2026",
+      location: "Remote",
+      bullets: [
+        "Built responsive web interfaces and frontend components (JavaScript, HTML5, CSS3).",
+        "Shipped features, fixed production UI bugs and improved page-load performance."
+      ],
+      link: "/Tushar%20Jain_internship_%20InnoByte%20Services.pdf",
+      linkLabel: "View Internship Certificate",
+      isExternal: true
     }
   ],
   hackathons: [
@@ -153,8 +178,9 @@ export const PORTFOLIO: PortfolioData = {
       id: "mobile-detox-sleep-quality",
       slug: "mobile-detox-sleep-quality",
       title: "Does Mobile Detox Improve Sleep Quality?",
-      researchType: "Statistical Data Analysis • Research Project • Data Science",
-      problemContext: "Investigating the physiological and cognitive impacts of digital device screens before sleep. The study targets whether strict digital device detox protocols significantly reduce sleep onset latency and improve subjective restfulness metrics.",
+      researchType: "5-member team study (Statistical Modeling for Business Systems, BMSCE)",
+      authorRole: "5-member team study (Statistical Modeling for Business Systems, BMSCE)",
+      problemContext: "A 5-member team study (Statistical Modeling for Business Systems, BMSCE) investigating the physiological and cognitive impacts of digital device screens before sleep. The study targets whether strict digital device detox protocols significantly reduce sleep onset latency and improve subjective restfulness metrics.",
       systemArchitectureSummary: "Designed a statistical modeling and engineering experimentation pipeline. Constructed a multi-variable weighted Sleep Quality Index (SQI) formula to quantify subjective sleep dimensions, executing parametric hypothesis tests on student sample sets.",
       coreTechnicalAreas: [
         "Statistical Modeling",
@@ -187,7 +213,7 @@ export const PORTFOLIO: PortfolioData = {
       imageUrl: "/jaipur-ride-poster.png",
       detailImageUrl: "/jaipur-ride.png",
       tagline: "Public Transport App",
-      oneLineSummary: "A high-performance public transit routing engine with 1,500+ Play Store downloads and 50,000+ website impressions, utilizing client-side Breadth-First Search (BFS) pathfinding over static transit graphs.",
+      oneLineSummary: "A high-performance public transit routing engine with 2,000+ Play Store downloads and 100,000+ website impressions, utilizing client-side Breadth-First Search (BFS) pathfinding over static transit graphs.",
       ideaOrigin: "I noticed that people in Jaipur had a really hard time finding correct metro and bus timings, often relying on rumors, random Google searches, or scattered WhatsApp messages.",
       problemStatement: [
         "Commuters in Jaipur lacked an offline-capable, unified transit planner showing correct schedules, interchange zones, and ticket fares.",
@@ -197,7 +223,7 @@ export const PORTFOLIO: PortfolioData = {
         "Engineering Approach: Developed a Progressive Web Application (PWA) client that caches and processes all routing calculations locally on the device.",
         "Architecture: The application loads the entire transit network from a highly compressed static JSON adjacency list representation, executing search traverses entirely in-browser.",
         "What I Personally Built: Programmed the local BFS pathfinding algorithm, compiled the transit coordinate JSON database, designed the responsive routes page, and published the production Android app on Google Play.",
-        "Current Status & Result: Deployed production platform with over 1,500+ organic Android app downloads on Google Play, 50,000+ website impressions, and 250+ Monthly Active Users (MAU) in Jaipur, India."
+        "Current Status & Result: Deployed production platform with over 2,000+ organic Android app downloads on Google Play, 100,000+ website impressions, and 250+ Monthly Active Users (MAU) in Jaipur, India."
       ],
       hardestTechnicalChallenge: "Eliminating external map API lookup latencies and cellular network dependence. Solved this by compiling Jaipur's transit routes into a 15KB JSON adjacency list. Implemented a client-side Breadth-First Search (BFS) pathfinding algorithm that executes locally on the device's CPU, returning complete route, fare, and station breakdowns in under 10ms with zero server calls.",
       learnings: [
@@ -218,6 +244,7 @@ export const PORTFOLIO: PortfolioData = {
       title: "NotesCSBS",
       imageUrl: "/notescsbs.png",
       tagline: "Academic Platform",
+      metric: "10,000+ search impressions · 1,170+ organic clicks · average Google rank 4.9",
       oneLineSummary: "A full-stack academic document distribution platform built with Supabase PostgreSQL and Google Drive APIs, optimized for high caching and search engine indexing (SEO).",
       ideaOrigin: "My personal frustration with wasting time searching for notes across messy WhatsApp groups and broken Google Drive links right before exams.",
       problemStatement: [
@@ -228,7 +255,7 @@ export const PORTFOLIO: PortfolioData = {
         "Engineering Approach: Built a centralized relational document distribution hub with secure role-based administrative access and file synchronization.",
         "Architecture: Implemented a Next.js/React frontend connected to a Supabase PostgreSQL database, linking document metadata to Google Drive cloud storage buckets.",
         "What I Personally Built: Configured the PostgreSQL schema, created Supabase Row Level Security (RLS) policies for user authentication, integrated the Google Drive API for download routing, and optimized search console SEO.",
-        "Current Status & Result: Active academic portal that achieved 1.17K+ organic clicks and 9.75K+ search impressions with an average CTR of 12% and average Google search position of 4.9 across a 12-month period."
+        "Current Status & Result: Active academic portal with 10,000+ search impressions, 1,170+ organic clicks, and an average Google rank of 4.9."
       ],
       hardestTechnicalChallenge: "Managing high-stress concurrent file download requests during examination periods without encountering Google Drive API rate limiting. Solved by implementing an API caching layer on the server side and structuring metadata lookups in a PostgreSQL database to bypass direct Drive directory searches.",
       learnings: [
@@ -307,12 +334,36 @@ export const PORTFOLIO: PortfolioData = {
       }
     },
     {
+      id: "invoice-pro",
+      slug: "invoice-pro",
+      title: "Invoice Pro – GST Invoicing Software",
+      tagline: "GST Invoicing Software",
+      oneLineSummary: "GST invoicing software built in Java for businesses that bill other businesses.",
+      ideaOrigin: "Built to provide businesses that bill other businesses with dedicated, straightforward GST invoicing software in Java.",
+      problemStatement: [
+        "Small businesses billing other businesses need reliable GST invoicing without overly complex ERP setups."
+      ],
+      solutionOverview: [
+        "Built Invoice Pro in Java specifically for B2B GST invoicing workflows."
+      ],
+      hardestTechnicalChallenge: "Structuring clean B2B GST invoice generation and tax calculation workflows in Java while keeping the interface straightforward for small-business operators.",
+      learnings: [
+        "B2B GST invoicing rules and tax calculation logic in Java.",
+        "Structured billing data modeling for business-to-business transactions."
+      ],
+      techStack: ["Java"],
+      proofLinks: {
+        github: "https://github.com/Tusharjain-19/Invoice-Pro",
+      }
+    },
+    {
       id: "namma-ride",
       slug: "namma-ride",
       title: "Namma Ride",
       imageUrl: "/nammaride.png",
       tagline: "Metro Route Planner",
-      oneLineSummary: "A lightweight, multilingual transit path planner for the Namma Metro network with 100+ Play Store downloads, optimized for sub-10ms route calculation and low-connectivity mobile browsers.",
+      metric: "Live on Google Play · 100+ downloads",
+      oneLineSummary: "A lightweight, multilingual transit path planner for the Namma Metro network (Live on Google Play · 100+ downloads), optimized for sub-10ms route calculation and low-connectivity mobile browsers.",
       ideaOrigin: "Many metro riders, especially first-time travelers and non-English speakers, struggle to understand map routes and where to change trains.",
       problemStatement: [
         "Transit applications often lack local language options (Kannada, Hindi), creating accessibility barriers for local commuters in Bengaluru.",
@@ -322,17 +373,17 @@ export const PORTFOLIO: PortfolioData = {
         "Engineering Approach: Built a client-side route calculation tool optimized for speed and low bandwidth, requiring zero server-side network roundtrips.",
         "Architecture: Compiled station data structures directly on the client, utilizing a custom BFS routing script and lightweight JSON localization lookups.",
         "What I Personally Built: Wrote the multilingual translation switcher, designed the step-by-step route finder UI, and programmed the offline pathfinding script.",
-        "Current Status & Result: Live on Google Play Store with 100+ downloads and active web users, helping commuters navigate Bengaluru's metro lines in English, Kannada, and Hindi."
+        "Current Status & Result: Live on Google Play · 100+ downloads and active web users, helping commuters navigate Bengaluru's metro lines in English, Kannada, and Hindi."
       ],
-      hardestTechnicalChallenge: "Implementing comprehensive multilingual support and fast route calculation under 50KB total asset bundle weight. Solved by avoiding heavy UI frameworks and building the app using pure Vanilla JavaScript, referencing static string maps locally.",
+      hardestTechnicalChallenge: "Implementing comprehensive multilingual support and fast route calculation under 50KB total asset bundle weight. Solved by keeping dependencies minimal with React.js, JavaScript, HTML5, CSS3, and PWA caching, referencing static localized string maps locally.",
       learnings: [
         "Localized resource file structuring and internationalization.",
-        "DOM manipulation and lightweight web asset size optimization.",
+        "Lightweight PWA asset optimization and React.js UI performance.",
         "Offline-first mobile web design guidelines."
       ],
-      techStack: ["HTML", "CSS", "Vanilla JavaScript"],
+      techStack: ["React.js", "JavaScript", "HTML5", "CSS3", "PWA", "Vercel"],
       proofLinks: {
-        demo: "https://nammaride.site",
+        demo: "https://www.nammaride.site/",
         github: "https://github.com/Tusharjain-19/NammaRide",
         playStore: "https://play.google.com/store/apps/details?id=site.nammaride.app",
       }
@@ -515,7 +566,7 @@ export const RESEARCH = PORTFOLIO.research.map(r => ({
     id: r.id,
     title: r.title,
     type: r.researchType,
-    role: "Sole Author",
+    role: r.authorRole || "Sole Author",
     contributions: r.keyContributions,
     technical_areas: r.coreTechnicalAreas,
     note: r.limitationsAndEthics

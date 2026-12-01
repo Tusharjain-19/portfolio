@@ -6,7 +6,7 @@ import { PORTFOLIO } from '@/data/portfolio';
 import { ArrowDown } from '@/components/Icons';
 
 export default function Hero() {
-  const bioWords = "CSBS engineer at BMSCE, Bengaluru. Building high-performance web platforms, production SaaS MVPs, and embedded IoT hardware that solve real-world problems.".split(" ");
+  const bioWords = "Computer Science and Business Systems (CSBS) Undergraduate | Full-Stack Developer | Product Builder".split(" ");
 
   return (
     <section className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center overflow-hidden pt-12 pb-8">

@@ -122,7 +122,7 @@ export default function EngineeringPage() {
                   Educational Data Distribution & SEO
                 </h3>
                 <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                  Built <strong className="text-(--text-primary)">NotesCSBS</strong>, a full-stack academic resource hub connecting Next.js with Supabase PostgreSQL and Google Drive APIs. Optimized metadata and document routes, driving over 1.17K+ organic clicks and 9.75K+ Google search impressions with a 12% CTR.
+                  Built <strong className="text-(--text-primary)">NotesCSBS</strong>, a full-stack academic resource hub connecting Next.js with Supabase PostgreSQL and Google Drive APIs. Optimized metadata and document routes, driving 10,000+ search impressions, 1,170+ organic clicks, and an average Google rank of 4.9.
                 </p>
               </div>
               <div className="pt-2">
@@ -200,7 +200,7 @@ export default function EngineeringPage() {
                 Jaipur Metro Transit Planner
               </h3>
               <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                Built <strong className="text-(--text-primary)">Jaipur Ride</strong>, compiling Jaipur Metro transit networks into a 15KB local JSON adjacency list. Programmed a client-side Breadth-First Search (BFS) pathfinder that calculates station routes, ticket fares, and interchanges in under 10ms with zero network requests. Over 1,000+ organic Play Store downloads.
+                Built <strong className="text-(--text-primary)">Jaipur Ride</strong>, compiling Jaipur Metro transit networks into a 15KB local JSON adjacency list. Programmed a client-side Breadth-First Search (BFS) pathfinder that calculates station routes, ticket fares, and interchanges in under 10ms with zero network requests. Over 2,000+ organic Play Store downloads, 100,000+ website impressions, and 250+ monthly active users.
               </p>
               <Link href="/work/jaipur-ride" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
                 Explore Jaipur Ride <ArrowUpRight className="w-3.5 h-3.5" />
@@ -260,7 +260,7 @@ export default function EngineeringPage() {
                 Mobile Detox & Sleep Quality Data Study
               </h3>
               <p className="text-sm text-(--text-secondary) font-light leading-relaxed mb-4">
-                Constructed a weighted Sleep Quality Index (SQI) formula and conducted parametric hypothesis testing (Independent Two-Sample t-Test, <code className="text-xs bg-(--bg-tertiary) px-1 rounded">p &lt; 0.01</code>, <code className="text-xs bg-(--bg-tertiary) px-1 rounded">t = 3.18</code>) analyzing physiological impacts of device screens before sleep.
+                5-member team study (Statistical Modeling for Business Systems, BMSCE): constructed a weighted Sleep Quality Index (SQI) formula and conducted parametric hypothesis testing (Independent Two-Sample t-Test, <code className="text-xs bg-(--bg-tertiary) px-1 rounded">p &lt; 0.01</code>, <code className="text-xs bg-(--bg-tertiary) px-1 rounded">t = 3.18</code>) analyzing physiological impacts of device screens before sleep.
               </p>
               <Link href="/research/mobile-detox-sleep-quality" className="inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) uppercase tracking-wider font-bold">
                 Read Sleep Detox Paper <ArrowUpRight className="w-3.5 h-3.5" />

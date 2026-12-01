@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
-  const resumeUrl = '/resume.pdf';
+  const resumeUrl = '/Tushar_Jain_Resume.pdf';
 
   return (
     <div className="min-h-screen bg-(--bg-primary) text-(--text-primary) flex flex-col font-body">
