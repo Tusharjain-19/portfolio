@@ -26,6 +26,13 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.oneLineSummary.slice(0, 155),
+    keywords: [
+      project.title,
+      project.category,
+      'Tushar Jain',
+      'Tushar Jain BMSCE',
+      ...project.techStack,
+    ],
     alternates: {
       canonical: `https://www.tusharjain.in/work/${project.slug}`,
     },

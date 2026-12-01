@@ -6,7 +6,13 @@ import { PORTFOLIO } from '@/data/portfolio';
 export const metadata: Metadata = {
   title: 'Resume',
   description:
-    'View and download the resume of Tushar Jain, CSBS undergraduate at BMSCE Bengaluru (CGPA 9.12).',
+    'Official resume of Tushar Jain: BMSCE CSBS (CGPA 9.12), React, Next.js, TypeScript, Node.js, Java, PostgreSQL, Play Store apps (2,000+ downloads), PulsePredict Co-Founder, InnoByte Web Developer Intern.',
+  keywords: [
+    'Tushar Jain Resume PDF',
+    'Tushar Jain CV BMSCE',
+    'Software Engineer Intern Resume Bengaluru',
+    'Full-Stack Developer Resume Next.js Java TypeScript',
+  ],
   alternates: {
     canonical: 'https://www.tusharjain.in/resume',
   },

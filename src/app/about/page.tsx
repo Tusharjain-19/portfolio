@@ -6,7 +6,15 @@ import { PORTFOLIO } from '@/data/portfolio';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Background, experience timeline, BMSCE CSBS education (CGPA 9.12), skills, and credentials of Tushar Jain.',
+    'BMSCE CSBS undergraduate (CGPA 9.12), PulsePredict Co-Founder & Tech Lead, InnoByte Services Web Developer Intern, and Hackathon Finalist. Open to Summer 2027 SWE & product internships in Bengaluru or remote.',
+  keywords: [
+    'Tushar Jain BMSCE',
+    'BMS College of Engineering CSBS 9.12 CGPA',
+    'PulsePredict Co-Founder Tushar Jain',
+    'InnoByte Services Web Developer Intern',
+    'HackmatriX 2026 Grand Finalist',
+    'Summer 2027 SWE Intern Bengaluru',
+  ],
   alternates: {
     canonical: 'https://www.tusharjain.in/about',
   },

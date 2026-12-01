@@ -6,7 +6,18 @@ import WorkGrid from '@/components/WorkGrid';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Mobile apps, business software, web platforms, embedded hardware, and AI developer tools shipped by Tushar Jain.',
+    'Case studies across Android apps (Jaipur Ride, Namma Ride), POS & GST software (Billing Pro POS, RestaurantOS, Invoice Pro), AI MCP tools (Deploy MCP), FinTech split-payment routing, and ESP32 IoT by Tushar Jain.',
+  keywords: [
+    'Tushar Jain projects',
+    'Jaipur Ride case study',
+    'Namma Ride Bengaluru Metro app',
+    'Billing Pro POS RestaurantOS',
+    'Invoice Pro Java GST',
+    'Deploy MCP CLI',
+    'PulsePredict ESP32 wearable',
+    'Split-Payment Razorpay Node.js',
+    'Full-stack portfolio India',
+  ],
   alternates: {
     canonical: 'https://www.tusharjain.in/work',
   },

@@ -6,7 +6,13 @@ import CopyEmailButton from '@/components/CopyEmailButton';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact Tushar Jain for Summer 2027 SWE or product engineering internships, freelance MVPs, or collaborations.',
+    'Hire or contact Tushar Jain (BMSCE CSBS, CGPA 9.12) for Summer 2027 Software Engineering, Full-Stack, Backend, or Product Engineering internships in Bengaluru or remote.',
+  keywords: [
+    'Hire Tushar Jain',
+    'Tushar Jain email LinkedIn GitHub',
+    'Summer 2027 SWE intern candidate Bengaluru',
+    'Full-Stack Intern India contact',
+  ],
   alternates: {
     canonical: 'https://www.tusharjain.in/contact',
   },

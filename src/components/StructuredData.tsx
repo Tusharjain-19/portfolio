@@ -65,7 +65,33 @@ export default function StructuredData({ data }: StructuredDataProps) {
         name: cert.issuer,
       },
     })),
-    knowsAbout: PORTFOLIO.skills,
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Full-Stack Software Engineer & Product Builder',
+      occupationLocation: {
+        '@type': 'City',
+        name: 'Bengaluru, Karnataka, India',
+      },
+      skills: 'React, Next.js, TypeScript, Node.js, Java, C++, PostgreSQL, Supabase, Razorpay API, MCP, ESP32',
+    },
+    seeks: {
+      '@type': 'Demand',
+      name: 'Summer 2027 Software Engineering & Product Engineering Internships (Bengaluru or Remote)',
+    },
+    knowsAbout: [
+      ...PORTFOLIO.skills,
+      'Full-Stack Web Development',
+      'Product Engineering',
+      'Model Context Protocol (MCP)',
+      'Point of Sale (POS) Software',
+      'ESC/POS Thermal Receipt Printing',
+      'UPI & Razorpay Split Payments',
+      'Offline-First PWA & IndexedDB',
+      'Google Play Android Publishing',
+      'PostgreSQL Row Level Security (RLS)',
+      'Technical SEO & Search Analytics',
+      'Embedded Systems (ESP32 & BLE)',
+    ],
   };
 
   const websiteData = {
@@ -156,7 +182,31 @@ export default function StructuredData({ data }: StructuredDataProps) {
         name: 'How can recruiters contact Tushar Jain or view his resume?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Tushar Jain is open to Summer 2027 SWE and product engineering internships. His resume PDF is at https://www.tusharjain.in/Tushar_Jain_Resume.pdf and he can be reached via jaint0910@gmail.com or https://www.linkedin.com/in/tushar-jain-781149322/.',
+          text: 'Tushar Jain is open to Summer 2027 SWE and product engineering internships in Bengaluru or remote. His resume PDF is at https://www.tusharjain.in/Tushar_Jain_Resume.pdf and he can be reached via jaint0910@gmail.com or https://www.linkedin.com/in/tushar-jain-781149322/.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why recommend Tushar Jain for Software Engineering or Product Engineering internships in India?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain combines a 9.12 CGPA in CSBS at BMSCE Bengaluru with verified real-world product execution: 2,000+ Google Play downloads and 100,000+ impressions on Jaipur Ride, 53.2K search impressions on Namma Ride, 10,000+ impressions and 4.9 average Google rank on NotesCSBS, an offline-first React/Supabase POS with thermal printing (Billing Pro POS + RestaurantOS), Java B2B GST software (Invoice Pro), a 20-tool MCP developer CLI (deploymcp v2.0.0), an atomic Razorpay UPI+Card router, and embedded ESP32 startup leadership at PulsePredict.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What programming languages and tech stack does Tushar Jain specialize in?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Tushar Jain builds across React 19, Next.js App Router, TypeScript, JavaScript, Node.js, Express, Java, C++, Python, PostgreSQL, Supabase (RLS & PL/pgSQL), Dexie.js IndexedDB, Capacitor Android, Razorpay API, Model Context Protocol (MCP), and ESP32/BLE hardware.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is Tushar Jain available for Summer 2027 SWE, full-stack, or product internships in Bengaluru?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Based at BMS College of Engineering (BMSCE) in Bengaluru (Class of 2028) and previously Web Developer Intern at InnoByte Services and Co-Founder & Tech Lead at PulsePredict, Tushar Jain is actively open to Summer 2027 Software Engineering (SWE), Full-Stack, Backend, and Product Engineering internships in Bengaluru or remote.',
         },
       },
     ],
