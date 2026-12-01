@@ -164,7 +164,15 @@ export default function Cursor() {
       >
         {/* Calligraphic brush halo (stretches gently with motion) */}
         <motion.div
-          className="fixed top-0 left-0 flex items-center justify-center rounded-full pointer-events-none"
+          className={`fixed top-0 left-0 flex items-center justify-center rounded-full pointer-events-none transition-[background-color,border-color,border-width] duration-200 ease-out ${
+            variant === 'view'
+              ? 'bg-(--ink) border-0'
+              : variant === 'link'
+              ? 'bg-(--accent-soft) border-[1.5px] border-solid border-(--accent)'
+              : variant === 'text'
+              ? 'bg-transparent border-[1.5px] border-solid border-(--ink-3)'
+              : 'bg-transparent border-[1.5px] border-solid border-(--ink)/40'
+          }`}
           style={{
             x: haloX,
             y: haloY,
@@ -177,20 +185,6 @@ export default function Cursor() {
           animate={{
             width: variant === 'view' ? 76 : variant === 'link' ? 44 : variant === 'text' ? 24 : 34,
             height: variant === 'view' ? 76 : variant === 'link' ? 44 : variant === 'text' ? 24 : 34,
-            backgroundColor:
-              variant === 'view'
-                ? 'var(--ink)'
-                : variant === 'link'
-                ? 'var(--accent-soft)'
-                : 'transparent',
-            borderWidth: variant === 'view' ? 0 : 1.5,
-            borderStyle: 'solid',
-            borderColor:
-              variant === 'link'
-                ? 'var(--accent)'
-                : variant === 'text'
-                ? 'var(--ink-3)'
-                : 'color-mix(in srgb, var(--ink) 38%, transparent)',
             scale: isPressed ? 0.84 : 1,
           }}
           transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
@@ -214,7 +208,9 @@ export default function Cursor() {
 
         {/* Precision ink nib (rotates 45deg like a fountain pen tip) */}
         <motion.div
-          className="fixed top-0 left-0 pointer-events-none"
+          className={`fixed top-0 left-0 pointer-events-none transition-colors duration-150 ${
+            variant === 'link' ? 'bg-(--accent)' : 'bg-(--ink)'
+          }`}
           style={{
             x: nibX,
             y: nibY,
@@ -227,7 +223,6 @@ export default function Cursor() {
             height: variant === 'link' ? 5 : 6,
             rotate: variant === 'link' ? 45 : 0,
             borderRadius: variant === 'link' ? '1px' : '999px',
-            backgroundColor: variant === 'link' ? 'var(--accent)' : 'var(--ink)',
             scale: isPressed ? 1.5 : 1,
           }}
           transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
