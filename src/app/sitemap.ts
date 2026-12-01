@@ -33,10 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/Tushar_Jain_Resume.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/llms.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/llms-full.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/Dual-UUVSystemResearch.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${baseUrl}/Statistical_Data_Analysis_Report_final%20(1).pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${baseUrl}/Tushar%20Jain_internship_%20InnoByte%20Services.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/Certificate_Tushar%20Jain_MITS-DU-202608-00357.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/papers/dual-uuv-system-research.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/papers/mobile-detox-sleep-quality.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/certificates/innobyte-internship-2026.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/certificates/hackmatrix-2026.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
   ];
 
   return [...coreRoutes, ...projectRoutes, ...researchRoutes, ...assetRoutes];

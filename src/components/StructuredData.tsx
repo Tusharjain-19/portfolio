@@ -23,7 +23,7 @@ export default function StructuredData({ data }: StructuredDataProps) {
     jobTitle: PORTFOLIO.profile.role,
     url: 'https://www.tusharjain.in',
     mainEntityOfPage: 'https://www.tusharjain.in',
-    image: 'https://www.tusharjain.in/jaipur-ride-poster.png',
+    image: 'https://www.tusharjain.in/images/projects/jaipur-ride-poster.png',
     email: `mailto:${PORTFOLIO.profile.socials.email}`,
     knowsLanguage: ['English', 'Hindi'],
     nationality: {

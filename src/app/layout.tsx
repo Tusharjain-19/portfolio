@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "Tushar Jain",
     images: [
       {
-        url: "/jaipur-ride-poster.png",
+        url: "/images/projects/jaipur-ride-poster.png",
         width: 1200,
         height: 630,
         alt: "Tushar Jain | Product Builder Portfolio",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: "Tushar Jain | CSBS Undergraduate & Product Builder",
     description:
       "CSBS undergraduate at BMSCE Bengaluru (CGPA 9.12). Builder of Jaipur Ride, Namma Ride, PulsePredict, and Billing Pro POS.",
-    images: ["/jaipur-ride-poster.png"],
+    images: ["/images/projects/jaipur-ride-poster.png"],
   },
   verification: {
     google: "ymbVHAYENYHPBoHYqGZGjpqKBCY3_fOdkr3Wn4YNigU",

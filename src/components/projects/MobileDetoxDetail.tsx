@@ -64,7 +64,7 @@ export default function MobileDetoxDetail() {
 
         <div className="flex flex-wrap gap-3 pt-1">
           <a
-            href="/Statistical_Data_Analysis_Report_final (1).pdf"
+            href="/papers/mobile-detox-sleep-quality.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center h-11 px-4 rounded-[8px] bg-(--accent) hover:bg-(--accent-hover) text-white dark:text-[#0E0F0E] text-[14px] font-medium transition-colors"

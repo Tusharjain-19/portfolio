@@ -29,11 +29,11 @@ Tushar Jain is a Computer Science and Business Systems (CSBS) undergraduate at *
 
 ## Experience
 - **Co-Founder & Tech Lead - PulsePredict (Vital Health Tech)** (Aug 2025 – Jan 2026, Jaipur): Prototyped ESP32 wearable for elderly fall detection and heart rate/SpO2 monitoring, built BLE firmware and WebSocket dashboard, pitched MVP at JIC Accelerator 7.0.
-- **Web Developer Intern - InnoByte Services** (Aug 2026 – Sep 2026, Remote): Built responsive web interfaces and frontend components (JavaScript, HTML5, CSS3), shipped features, fixed production UI bugs, and improved page-load performance. [Certificate](https://www.tusharjain.in/Tushar%20Jain_internship_%20InnoByte%20Services.pdf)
+- **Web Developer Intern - InnoByte Services** (Aug 2026 – Sep 2026, Remote): Built responsive web interfaces and frontend components (JavaScript, HTML5, CSS3), shipped features, fixed production UI bugs, and improved page-load performance. [Certificate](https://www.tusharjain.in/certificates/innobyte-internship-2026.pdf)
 
 ## Research
-- **A Conceptual Framework for a Human-Supervised Dual-UUV System for Autonomous Maritime Surveillance** (Solo, 2025): [Overview](https://www.tusharjain.in/research/dual-uuv-system) | [PDF](https://www.tusharjain.in/Dual-UUVSystemResearch.pdf) | [ResearchGate](https://www.researchgate.net/publication/397870338_A_Conceptual_Framework_for_a_Human_Supervised_Dual-UUV_System_Enabling_Autonomous_Maritime_Surveillance)
-- **Does Mobile Detox Improve Sleep Quality?** (Team of 5, BMSCE - Statistical Modeling for Business Systems, 2026): [Overview](https://www.tusharjain.in/research/mobile-detox-sleep-quality) | [PDF](https://www.tusharjain.in/Statistical_Data_Analysis_Report_final%20(1).pdf)
+- **A Conceptual Framework for a Human-Supervised Dual-UUV System for Autonomous Maritime Surveillance** (Solo, 2025): [Overview](https://www.tusharjain.in/research/dual-uuv-system) | [PDF](https://www.tusharjain.in/papers/dual-uuv-system-research.pdf) | [ResearchGate](https://www.researchgate.net/publication/397870338_A_Conceptual_Framework_for_a_Human_Supervised_Dual-UUV_System_Enabling_Autonomous_Maritime_Surveillance)
+- **Does Mobile Detox Improve Sleep Quality?** (Team of 5, BMSCE - Statistical Modeling for Business Systems, 2026): [Overview](https://www.tusharjain.in/research/mobile-detox-sleep-quality) | [PDF](https://www.tusharjain.in/papers/mobile-detox-sleep-quality.pdf)
 
 ## Contact
 - Email: jaint0910@gmail.com

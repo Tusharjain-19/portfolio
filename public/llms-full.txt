@@ -43,7 +43,7 @@
 - **Highlights**:
   - Built responsive web interfaces and frontend components using JavaScript, HTML5, and CSS3.
   - Shipped features, fixed production UI bugs, and improved page-load performance.
-- **Certificate PDF**: https://www.tusharjain.in/Tushar%20Jain_internship_%20InnoByte%20Services.pdf
+- **Certificate PDF**: https://www.tusharjain.in/certificates/innobyte-internship-2026.pdf
 
 ---
 
@@ -114,24 +114,24 @@
 ### 4.1 A Conceptual Framework for a Human-Supervised Dual-UUV System for Autonomous Maritime Surveillance
 - **Author**: Tushar Jain (Solo, 2025)
 - **URL**: https://www.tusharjain.in/research/dual-uuv-system
-- **PDF**: https://www.tusharjain.in/Dual-UUVSystemResearch.pdf
+- **PDF**: https://www.tusharjain.in/papers/dual-uuv-system-research.pdf
 - **ResearchGate**: https://www.researchgate.net/publication/397870338_A_Conceptual_Framework_for_a_Human_Supervised_Dual-UUV_System_Enabling_Autonomous_Maritime_Surveillance
 - **Summary**: Multi-agent Unmanned Underwater Vehicle (UUV) architecture pairing a passive acoustic Scout UUV and active Inspector UUV with Extended Kalman Filtering (EKF) sensor fusion (DVL + INS) and cryptographic Human-in-the-Loop (HITL) authorization gates.
 
 ### 4.2 Does Mobile Detox Improve Sleep Quality?
 - **Authors**: Team of 5, BMSCE (Statistical Modeling for Business Systems, 2026)
 - **URL**: https://www.tusharjain.in/research/mobile-detox-sleep-quality
-- **PDF**: https://www.tusharjain.in/Statistical_Data_Analysis_Report_final%20(1).pdf
+- **PDF**: https://www.tusharjain.in/papers/mobile-detox-sleep-quality.pdf
 - **Summary**: Analyzed 22 student respondents using a weighted Sleep Quality Index (SQI) and Independent Two-Sample t-Test, finding higher mean SQI for the detox group (6.92/10 vs 5.11/10 control; t = 3.18, df = 20, p < 0.01).
 
 ---
 
 ## 5. Hackathons & Certifications
 
-- **HackmatriX 2026** (Aug 2026, IEEE Computer Society, MITS Gwalior): Grand Finalist ([Certificate](https://www.tusharjain.in/Certificate_Tushar%20Jain_MITS-DU-202608-00357.pdf))
+- **HackmatriX 2026** (Aug 2026, IEEE Computer Society, MITS Gwalior): Grand Finalist ([Certificate](https://www.tusharjain.in/certificates/hackmatrix-2026.pdf))
 - **Conference 2.0 Hackathon** (Jun 2026): Top 10 Finalist out of 500+ teams (Safe Route)
 - **Frontend Wars 2026** (Frontend Arena): Finalist
 - **JIC Accelerator 7.0** (2025): Pitched PulsePredict hardware & software MVP
 - **Investment Risk Management** (Coursera, 2026): https://www.coursera.org/account/accomplishments/verify/MWIVK1DVGR6J
 - **Business Analysis & Process Management** (Coursera, 2026): https://www.coursera.org/account/accomplishments/verify/76W901BZ2HPB
-- **Web Development Internship Certificate** (InnoByte Services, Sep 2026, Ref: IS/A1/R8453): https://www.tusharjain.in/Tushar%20Jain_internship_%20InnoByte%20Services.pdf
+- **Web Development Internship Certificate** (InnoByte Services, Sep 2026, Ref: IS/A1/R8453): https://www.tusharjain.in/certificates/innobyte-internship-2026.pdf
