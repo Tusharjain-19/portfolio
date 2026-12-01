@@ -6,7 +6,7 @@ import { ProductProject, ProjectStatus } from '@/data/types';
 function StatusBadge({ status }: { status: ProjectStatus }) {
   const isLive = status === 'Live' || status === 'On Play Store';
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium border border-(--glass-border) bg-(--surface-2) backdrop-blur-md text-(--ink-2) shrink-0">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium border border-(--border) bg-(--surface-2) text-(--ink-2) shrink-0">
       {isLive && <span className="w-1.5 h-1.5 rounded-full bg-(--live)" aria-hidden="true" />}
       <span>{status}</span>
     </span>

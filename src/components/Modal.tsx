@@ -52,7 +52,7 @@ export default function Modal({ children }: { children: React.ReactNode }) {
           transition={{ duration: 0.18 }}
         >
           <motion.div
-            className="relative w-full max-w-[1040px] max-h-[calc(100vh-3rem)] overflow-y-auto glass-panel rounded-[12px] shadow-2xl no-scrollbar"
+            className="relative w-full max-w-[1040px] max-h-[calc(100vh-3rem)] overflow-y-auto bg-(--bg) border border-(--border) rounded-[12px] shadow-2xl no-scrollbar"
             initial={{ scale: 0.98, opacity: 0, y: 8 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.98, opacity: 0, y: 8 }}

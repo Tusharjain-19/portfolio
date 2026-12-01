@@ -11,7 +11,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-(--glass-border) bg-(--glass-bg) backdrop-blur-md text-(--ink) py-10">
+    <footer className="border-t border-(--border) bg-(--bg) text-(--ink) py-10">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Left */}

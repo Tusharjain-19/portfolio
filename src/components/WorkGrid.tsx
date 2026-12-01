@@ -81,10 +81,10 @@ export default function WorkGrid({ projects }: { projects: ProductProject[] }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => handleFilterChange(filter)}
-              className={`h-9 px-4 rounded-full text-[13px] font-medium border backdrop-blur-md transition-colors ${
+              className={`h-9 px-4 rounded-full text-[13px] font-medium border transition-colors ${
                 isActive
                   ? 'bg-(--accent) border-(--accent) text-white dark:text-[#0E0F0E]'
-                  : 'bg-(--glass-bg) border-(--glass-border) text-(--ink-2) hover:border-(--accent) hover:text-(--ink)'
+                  : 'bg-(--surface) border-(--border) text-(--ink-2) hover:border-(--accent) hover:text-(--ink)'
               }`}
             >
               {filter}

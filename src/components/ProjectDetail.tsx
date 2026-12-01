@@ -42,20 +42,20 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
         </div>
 
         {/* 3. CLEAN FACT STRIP (5 metadata cells, crisp gap-px grid dividers) */}
-        <dl className="grid grid-cols-2 sm:grid-cols-5 gap-px bg-(--glass-border) border border-(--glass-border) rounded-[12px] overflow-hidden shadow-xs">
-          <div className="p-4 sm:px-5 sm:py-4 bg-(--glass-bg) backdrop-blur-md">
+        <dl className="grid grid-cols-2 sm:grid-cols-5 gap-px bg-(--border) border border-(--border) rounded-[12px] overflow-hidden">
+          <div className="p-4 sm:px-5 sm:py-4 bg-(--surface)">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">Role</dt>
             <dd className="text-[14px] font-medium text-(--ink) mt-1">{project.role}</dd>
           </div>
-          <div className="p-4 sm:px-5 sm:py-4 bg-(--glass-bg) backdrop-blur-md">
+          <div className="p-4 sm:px-5 sm:py-4 bg-(--surface)">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">Team</dt>
             <dd className="text-[14px] font-medium text-(--ink) mt-1">{project.team}</dd>
           </div>
-          <div className="p-4 sm:px-5 sm:py-4 bg-(--glass-bg) backdrop-blur-md">
+          <div className="p-4 sm:px-5 sm:py-4 bg-(--surface)">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">Timeline</dt>
             <dd className="text-[13px] font-mono text-(--ink) mt-1 tabular-nums">{project.timeline}</dd>
           </div>
-          <div className="p-4 sm:px-5 sm:py-4 bg-(--glass-bg) backdrop-blur-md">
+          <div className="p-4 sm:px-5 sm:py-4 bg-(--surface)">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">Status</dt>
             <dd className="text-[14px] font-medium text-(--ink) mt-1 inline-flex items-center gap-1.5">
               {(project.status === 'Live' || project.status === 'On Play Store') && (
@@ -64,7 +64,7 @@ export default function ProjectDetail({ project }: { project: ProductProject }) 
               <span>{project.status}</span>
             </dd>
           </div>
-          <div className="col-span-2 sm:col-span-1 p-4 sm:px-5 sm:py-4 bg-(--glass-bg) backdrop-blur-md">
+          <div className="col-span-2 sm:col-span-1 p-4 sm:px-5 sm:py-4 bg-(--surface)">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-(--ink-3)">Core stack</dt>
             <dd className="text-[13px] text-(--ink-2) mt-1">{project.techStack.slice(0, 3).join(' · ')}</dd>
           </div>

@@ -320,7 +320,7 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed inset-x-3 top-20 z-30 glass-panel rounded-[16px] md:hidden flex flex-col justify-between p-5 shadow-2xl max-h-[82vh] overflow-y-auto gap-4"
+            className="fixed inset-x-3 top-20 z-30 bg-(--glass-bg) backdrop-blur-xl border border-(--glass-border) rounded-[16px] md:hidden flex flex-col justify-between p-5 shadow-2xl max-h-[82vh] overflow-y-auto gap-4"
           >
             <nav aria-label="Mobile primary" className="flex flex-col gap-1.5">
               {NAV_LINKS.map((item) => {
